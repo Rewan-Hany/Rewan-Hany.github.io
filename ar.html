@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>روان هاني · Rewan Hany — ذكاء اصطناعي وروبوتات · برمجيات · UI/UX</title>
@@ -303,6 +304,96 @@ h2{letter-spacing:0;line-height:1.25}
 .chip{font-family:var(--mono);letter-spacing:0;direction:ltr}
 .stat b,.cert .h,.links a[href^="tel:"]{direction:ltr}
 .also,.lead-note{line-height:1.8}
+
+/* ===== media, filters, dialogs — added for project and certificate images ===== */
+.js-only{display:none}
+html.js .js-only{display:inline-flex}
+.filters{display:none;flex-wrap:wrap;gap:8px;margin:0 0 26px;align-items:center}
+html.js .filters{display:flex}
+.fbtn{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:4px;cursor:pointer;transition:border-color .18s,background .18s,color .18s;display:inline-flex;align-items:center;gap:7px}
+.fbtn:hover{border-color:var(--line-hover);color:var(--ink)}
+.fbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.fbtn i{font-style:normal;opacity:.55;font-size:10.5px}
+[dir="rtl"] .fbtn{letter-spacing:0;text-transform:none;font-size:12.5px}
+
+.grid .card{padding:0;gap:0;overflow:hidden}
+.thumb{position:relative;display:block;overflow:hidden;background:var(--paper-2);border-bottom:1px solid var(--line);aspect-ratio:16/10}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .65s cubic-bezier(.2,.65,.2,1)}
+.thumb:hover img,.thumb:focus-visible img{transform:scale(1.04)}
+.thumb .tag{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.94);color:#101114;padding:4px 7px;border-radius:3px;line-height:1.4}
+[dir="rtl"] .thumb .tag{left:auto;right:10px;letter-spacing:0;text-transform:none;font-size:11px}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:11px;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.more{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:6px 10px;border-radius:4px;cursor:pointer;transition:border-color .18s,color .18s}
+.more:hover{border-color:var(--accent);color:var(--accent)}
+[dir="rtl"] .more{letter-spacing:0;text-transform:none;font-size:12.5px}
+.plate{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(150deg,var(--tint),var(--paper-2) 72%);position:relative;overflow:hidden}
+.plate .mark{font-family:var(--tight);font-weight:600;font-size:clamp(32px,4.4vw,46px);letter-spacing:-.04em;color:var(--accent);line-height:1}
+.plate .plate-stack{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[dir="rtl"] .plate .plate-stack{letter-spacing:0;text-transform:none}
+.plate::after{content:"";position:absolute;right:-56px;bottom:-56px;width:150px;height:150px;border:1px solid var(--line);transform:rotate(45deg)}
+[dir="rtl"] .plate::after{right:auto;left:-56px}
+
+html.js .reveal{opacity:0;transform:translateY(16px)}
+html.js .reveal.in{opacity:1;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+html.js .grid .card.reveal.in:hover{transform:translateY(-2px)}
+
+header.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px rgba(16,17,20,.06)}
+nav a[aria-current="true"]{color:var(--accent);border-color:var(--accent)}
+
+dialog{margin:auto;border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(8,10,14,.6)}
+.sheet-card{width:min(880px,92vw);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);position:relative;animation:pop .26s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sheet-media{aspect-ratio:16/9;background:var(--paper-2);border-bottom:1px solid var(--line);overflow:hidden}
+.sheet-media img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.sheet-body{padding:26px 30px 30px}
+.sheet-body h3{font-family:var(--tight);font-size:clamp(21px,2.4vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.sheet-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+[dir="rtl"] .sheet-kicker{letter-spacing:0;text-transform:none}
+.sheet-body p{margin-top:12px;font-size:15.5px;color:var(--ink-2)}
+.sheet-body ul{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.sheet-body li{position:relative;padding-left:18px;font-size:15px;color:var(--ink-2)}
+.sheet-body li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:1px;background:var(--muted)}
+[dir="rtl"] .sheet-body li{padding-left:0;padding-right:18px}
+[dir="rtl"] .sheet-body li::before{left:auto;right:0}
+.sheet-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.sheet-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.x{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;z-index:3;transition:background .18s,border-color .18s}
+.x:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.x svg{width:15px;height:15px}
+.lb-card{width:min(1020px,94vw);max-height:92vh;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;animation:pop .22s ease;position:relative}
+.lb-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px;background:#fff}
+.lb-img img{max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-top:1px solid var(--line);background:var(--card)}
+.lb-meta b{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.lb-meta i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.lb-nav{display:flex;align-items:center;gap:8px}
+.lb-nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .18s,color .18s}
+.lb-nav button:hover{border-color:var(--accent);color:var(--accent)}
+.lb-nav button svg{width:15px;height:15px}
+.lb-count{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:44px;text-align:center}
+
+.certgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1040px){.certgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.certgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.certcard{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);overflow:hidden;transition:border-color .18s,transform .18s;text-align:inherit}
+.certcard:hover{border-color:var(--line-hover);transform:translateY(-2px)}
+.certcard .shot{aspect-ratio:4/3;background:#fbfbf9;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+.certcard img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease}
+.certcard:hover img{transform:scale(1.02)}
+.certcard .meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.certcard .meta b{font-size:13px;font-weight:600;line-height:1.35;color:var(--ink)}
+.certcard .meta i{font-style:normal;font-size:11px;font-family:var(--mono);color:var(--muted);line-height:1.5}
+.cert-note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1;transform:none}
+  html.js .reveal.in{transition:none}
+  .thumb img,.certcard img{transition:none}
+  .sheet-card,.lb-card{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -404,60 +495,91 @@ h2{letter-spacing:0;line-height:1.25}
         <p class="sec-sub">مشاريع لكورسات، ولفرق عمل، ولأن المشكلة نفسها كانت مثيرة للاهتمام.</p>
       </div>
     </div>
+    <div class="filters" role="group" aria-label="تصفية المشاريع حسب النوع"><button class="fbtn" type="button" data-filter="all" aria-pressed="true">الكل <i>9</i></button><button class="fbtn" type="button" data-filter="ai" aria-pressed="false">ذكاء اصطناعي <i>4</i></button><button class="fbtn" type="button" data-filter="software" aria-pressed="false">برمجيات <i>3</i></button><button class="fbtn" type="button" data-filter="design" aria-pressed="false">تصميم <i>1</i></button><button class="fbtn" type="button" data-filter="systems" aria-pressed="false">شبكات وأنظمة <i>1</i></button></div>
+    <p class="sr" id="filter-status" aria-live="polite"></p>
     <div class="grid">
-
-      <article class="card">
-        <div class="card-top"><h3>Crew</h3><span class="yr">2026</span></div>
-        <p>الـ backend لمنصّة تتيح للشركة إنشاء موظفين من الذكاء الاصطناعي وتعيينهم وإدارتهم: الوصف باللغة العادية يتحوّل إلى مواصفات منظّمة، والتعيين يشغّل وكيل LangGraph، وكل تغيير يُسجَّل.</p>
-        <a class="repo" href="https://github.com/Rewan-Hany/Crew" target="_blank" rel="noopener">github.com/Rewan-Hany/Crew ↗</a>
-        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">LangGraph</span><span class="chip">Gemini</span></div>
+      <article class="card reveal" data-cat="ai" id="p-crew">
+        <a class="thumb" href="img/p-crew.webp" data-open="crew" aria-label="افتح تفاصيل مشروع Crew"><img src="img/p-crew.webp" alt="صفحة مستودع Crew على GitHub: backend بـ FastAPI لإنشاء موظفين من الذكاء الاصطناعي وتعيينهم وإدارتهم" width="830" height="520" loading="lazy" decoding="async"></a>
+        <div class="card-body">
+          <div class="card-top"><h3>Crew</h3><span class="yr">2026</span></div>
+          <p>الـ backend لمنصّة تتيح للشركة إنشاء موظفين من الذكاء الاصطناعي وتعيينهم وإدارتهم: الوصف باللغة العادية يتحوّل إلى مواصفات منظّمة، والتعيين يشغّل وكيل LangGraph، وكل تغيير يُسجَّل.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">LangGraph</span><span class="chip">Gemini</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="crew">التفاصيل</button><a class="repo" href="https://github.com/Rewan-Hany/Crew" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>PROOFMESH</h3><span class="yr">2026</span></div>
-        <p>التحقّق من الادعاءات على أنطولوجيا OWL: كل ادعاء مرتبط بدليله، ومحرّك الاستدلال يحدّد إن كان مدعومًا أو مدحوضًا أو مختلطًا، مع البديهية التي بُني عليها الحكم.</p>
-        <div class="chips"><span class="chip">Protégé / OWL</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span></div>
+<article class="card reveal" data-cat="ai" id="p-proofmesh">
+        <a class="thumb" href="img/p-proofmesh.webp" data-open="proofmesh" aria-label="افتح تفاصيل مشروع PROOFMESH"><img src="img/p-proofmesh.webp" alt="لوحة PROOFMESH: الادعاءات والأدلة والتصنيفات المستنتجة وتشغيلات الاستدلال" width="1200" height="675" loading="lazy" decoding="async"><span class="tag">الموقع الحيّ</span></a>
+        <div class="card-body">
+          <div class="card-top"><h3>PROOFMESH</h3><span class="yr">2026</span></div>
+          <p>التحقّق من الادعاءات على أنطولوجيا OWL: كل ادعاء مرتبط بدليله، ومحرّك الاستدلال يحدّد إن كان مدعومًا أو مدحوضًا أو مختلطًا، مع البديهية التي بُني عليها الحكم.</p>
+          <div class="chips"><span class="chip">Protégé / OWL</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="proofmesh">التفاصيل</button><a class="repo" href="https://proofmesh-e8qr.onrender.com" target="_blank" rel="noopener">الموقع الحيّ ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>FILLO</h3><span class="yr">2026</span></div>
-        <p>يقرأ الـ CV بتقنية OCR، ويتيح تصحيح الاستخراج، ثم يملأ النماذج الإنجليزية والعربية على الويب دون إرسالها أبدًا.</p>
-        <a class="repo" href="https://github.com/Rewan-Hany/Fillo" target="_blank" rel="noopener">github.com/Rewan-Hany/Fillo ↗</a>
-        <div class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">Playwright</span><span class="chip">scikit-fuzzy</span></div>
+<article class="card reveal" data-cat="software" id="p-fillo">
+        <a class="thumb" href="img/p-fillo.webp" data-open="fillo" aria-label="افتح تفاصيل مشروع FILLO"><img src="img/p-fillo.webp" alt="صفحة مستودع FILLO على GitHub: يقرأ الـ CV ويطابقه مع نموذج ويملأه دون إرساله" width="830" height="520" loading="lazy" decoding="async"></a>
+        <div class="card-body">
+          <div class="card-top"><h3>FILLO</h3><span class="yr">2026</span></div>
+          <p>يقرأ الـ CV بتقنية OCR، ويتيح تصحيح الاستخراج، ثم يملأ النماذج الإنجليزية والعربية على الويب دون إرسالها أبدًا.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">Playwright</span><span class="chip">scikit-fuzzy</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="fillo">التفاصيل</button><a class="repo" href="https://github.com/Rewan-Hany/Fillo" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>AGENT-RAA: Shadows of AI</h3><span class="yr">2026</span></div>
-        <p>لعبة ألغاز ثلاثية الأبعاد بـ Python وPanda3D. الوكيل المساعد داخل اللعبة A.I.R.I.S. يخطط مساره بين الغرف باستخدام BFS وA*.</p>
-        <a class="repo" href="https://github.com/Rewan-Hany/AGENT-RAA" target="_blank" rel="noopener">github.com/Rewan-Hany/AGENT-RAA ↗</a>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Panda3D</span><span class="chip">BFS</span><span class="chip">A*</span></div>
+<article class="card reveal" data-cat="ai" id="p-agentraa">
+        <a class="thumb" href="img/p-agentraa.webp" data-open="agentraa" aria-label="افتح تفاصيل مشروع AGENT-RAA: Shadows of AI"><img src="img/p-agentraa.webp" alt="صورة من لعبة AGENT-RAA: غرفة معبد مضاءة من الكاميرا العالية" width="1200" height="675" loading="lazy" decoding="async"><span class="tag">اللعبة</span></a>
+        <div class="card-body">
+          <div class="card-top"><h3>AGENT-RAA: Shadows of AI</h3><span class="yr">2026</span></div>
+          <p>لعبة ألغاز ثلاثية الأبعاد بـ Python وPanda3D. الوكيل المساعد داخل اللعبة A.I.R.I.S. يخطط مساره بين الغرف باستخدام BFS وA*.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Panda3D</span><span class="chip">BFS</span><span class="chip">A*</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="agentraa">التفاصيل</button><a class="repo" href="https://github.com/Rewan-Hany/AGENT-RAA" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>Physio Monitor AI</h3><span class="yr">2026</span></div>
-        <p>واجهة تطبيق لمتابعة العلاج الطبيعي: مؤشرات حيوية مباشرة، وعدّ التكرارات عبر الكاميرا، وتقارير PDF للمرضى.</p>
-        <div class="chips"><span class="chip">React</span><span class="chip">MediaPipe</span></div>
+<article class="card reveal" data-cat="ai" id="p-physio">
+        <a class="thumb" href="img/p-physio.webp" data-open="physio" aria-label="افتح تفاصيل مشروع Physio Monitor AI"><img src="img/p-physio.webp" alt="الصفحة الرئيسية لـ Physio Monitor AI: مؤشرات حيوية ورؤية بالكاميرا وعدّادات البيانات بجانب قلب ورئتين ثلاثي الأبعاد" width="1200" height="675" loading="lazy" decoding="async"><span class="tag">الموقع الحيّ</span></a>
+        <div class="card-body">
+          <div class="card-top"><h3>Physio Monitor AI</h3><span class="yr">2026</span></div>
+          <p>واجهة تطبيق لمتابعة العلاج الطبيعي: مؤشرات حيوية مباشرة، وعدّ التكرارات عبر الكاميرا، وتقارير PDF للمرضى.</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">MediaPipe</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="physio">التفاصيل</button><a class="repo" href="https://physio-monitor-ai.pages.dev" target="_blank" rel="noopener">الموقع الحيّ ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>UGENTIX</h3><span class="yr">2026</span></div>
-        <p>منصّة يشغّل فيها مستخدمون محاكىون موقعًا ويصطدمون بمشكلاته ويسجّلونها. فريق من أربعة؛ أعمل على الواجهة: لوحة التحكم، ومعالج الاختبار، والمشكلات، والتقارير.</p>
-        <a class="repo" href="https://github.com/Rewan-Hany/UGENTIX" target="_blank" rel="noopener">github.com/Rewan-Hany/UGENTIX ↗</a>
-        <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">FastAPI</span><span class="chip">SQLite</span></div>
+<article class="card reveal" data-cat="software" id="p-ugentix">
+        <a class="thumb" href="img/p-ugentix.webp" data-open="ugentix" aria-label="افتح تفاصيل مشروع UGENTIX"><img src="img/p-ugentix.webp" alt="معالج اختبار UGENTIX مع اختيار الوضع بالذكاء الاصطناعي" width="1200" height="909" loading="lazy" decoding="async"><span class="tag">صورة من التطبيق</span></a>
+        <div class="card-body">
+          <div class="card-top"><h3>UGENTIX</h3><span class="yr">2026</span></div>
+          <p>منصّة يشغّل فيها مستخدمون محاكىون موقعًا ويصطدمون بمشكلاته ويسجّلونها. فريق من أربعة؛ أعمل على الواجهة: لوحة التحكم، ومعالج الاختبار، والمشكلات، والتقارير.</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">FastAPI</span><span class="chip">SQLite</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="ugentix">التفاصيل</button><a class="repo" href="https://github.com/Rewan-Hany/UGENTIX" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>Proofit</h3><span class="yr">2026</span></div>
-        <p>منصّة توظيف وتقييم مهارات بالذكاء الاصطناعي تربط المتقدّمين والشركات وتحديات قائمة على المهام. قدت الـ UI/UX من البداية للنهاية في Figma وحدّدت كيف تُغذّي درجات المهام ترتيب المتقدّمين.</p>
-        <div class="chips"><span class="chip">Figma</span><span class="chip">Android Studio</span><span class="chip">System design</span><span class="chip">AI evaluation</span></div>
+<article class="card reveal" data-cat="design" id="p-proofit">
+        <div class="plate"><span class="mark">PR</span><span class="plate-stack">Figma · Android Studio · AI evaluation</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>Proofit</h3><span class="yr">2026</span></div>
+          <p>منصّة توظيف وتقييم مهارات بالذكاء الاصطناعي تربط المتقدّمين والشركات وتحديات قائمة على المهام. قدت الـ UI/UX من البداية للنهاية في Figma وحدّدت كيف تُغذّي درجات المهام ترتيب المتقدّمين.</p>
+          <div class="chips"><span class="chip">Figma</span><span class="chip">Android Studio</span><span class="chip">System design</span><span class="chip">AI evaluation</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="proofit">التفاصيل</button></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>Roots &amp; Routes</h3><span class="yr">2026</span></div>
-        <p>شبكة مؤسسية على ثلاثة مواقع في Cisco Packet Tracer: VLANs وOSPF وHSRP وNAT/PAT وIPSec VPN وQoS وVoIP، مع مخطط SQL Server موزّع وتحويل تلقائي عند الفشل بين عُقد القاهرة والجيزة وسيناء.</p>
-        <div class="chips"><span class="chip">Cisco IOS</span><span class="chip">Packet Tracer</span><span class="chip">OSPF</span><span class="chip">SQL Server</span></div>
+<article class="card reveal" data-cat="systems" id="p-roots">
+        <div class="plate"><span class="mark">R&R</span><span class="plate-stack">Cisco IOS · Packet Tracer · SQL Server</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>Roots &amp; Routes</h3><span class="yr">2026</span></div>
+          <p>شبكة مؤسسية على ثلاثة مواقع في Cisco Packet Tracer: VLANs وOSPF وHSRP وNAT/PAT وIPSec VPN وQoS وVoIP، مع مخطط SQL Server موزّع وتحويل تلقائي عند الفشل بين عُقد القاهرة والجيزة وسيناء.</p>
+          <div class="chips"><span class="chip">Cisco IOS</span><span class="chip">Packet Tracer</span><span class="chip">OSPF</span><span class="chip">SQL Server</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="roots">التفاصيل</button></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>Smart Memory City</h3><span class="yr">2026</span></div>
-        <p>أداة تصوير لتخصيص الذاكرة في أنظمة التشغيل: First Fit وBest Fit وWorst Fit بـ Python، وكل استراتيجية مكتوبة كدالة مستقلة قابلة لإعادة الاستخدام تستدعيها الواجهة.</p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Algorithms</span><span class="chip">Operating systems</span></div>
+<article class="card reveal" data-cat="software" id="p-memory">
+        <div class="plate"><span class="mark">SMC</span><span class="plate-stack">Python · Algorithms · Operating systems</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>Smart Memory City</h3><span class="yr">2026</span></div>
+          <p>أداة تصوير لتخصيص الذاكرة في أنظمة التشغيل: First Fit وBest Fit وWorst Fit بـ Python، وكل استراتيجية مكتوبة كدالة مستقلة قابلة لإعادة الاستخدام تستدعيها الواجهة.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Algorithms</span><span class="chip">Operating systems</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="memory">التفاصيل</button></div>
+        </div>
       </article>
-
     </div>
-
     <div class="also">
       <b>أيضًا:</b> Smart Attendance System · معالجة الصور بـ MATLAB · محاكاة 8-bit ALU · ثلاثة تطبيقات أندرويد · 4–5 نماذج UI/UX في Figma · مولّد LFSR · محاكاة معمارية المعالج.
     </div>
@@ -570,7 +692,7 @@ h2{letter-spacing:0;line-height:1.25}
       <div class="sec-num"><b>05</b> — الشهادات</div>
       <div>
         <h2>الشهادات</h2>
-        <p class="sec-sub">كل شهادة، مع الجهة المانحة والتاريخ وعدد الساعات.</p>
+        <p class="sec-sub">كل شهادة بصورتها، مع الجهة المانحة والتاريخ وعدد الساعات.</p>
       </div>
     </div>
 
@@ -580,27 +702,25 @@ h2{letter-spacing:0;line-height:1.25}
       <div class="stat"><b dir="ltr">12+</b><span>جهة مانحة</span></div>
     </div>
 
-    <div class="certs">
-      <div class="cert head"><div>الشهادة</div><div>الجهة المانحة</div><div>التاريخ</div><div>الساعات</div></div>
-      <div class="cert"><div class="n">تدريب الذكاء الاصطناعي التوليدي</div><div class="i">Edrak for AI</div><div class="d">مايو – يوليو 2026</div><div class="h">126</div></div>
-      <div class="cert"><div class="n">برنامج تدريب تعلّم الآلة والذكاء الاصطناعي</div><div class="i">CREATIVA Innovation Hub · ITIDA</div><div class="d">2026</div><div class="h">120</div></div>
-      <div class="cert"><div class="n">Huawei Big Data Associate</div><div class="i">NTI · Huawei Egyptian Talent Academy</div><div class="d">يوليو 2026</div><div class="h"><span dir="ltr">80 · 98%</span></div></div>
-      <div class="cert"><div class="n">HCIA-Big Data V3.5</div><div class="i">Huawei ICT Academy</div><div class="d">يوليو 2026</div><div class="h">كورس + اختبار</div></div>
-      <div class="cert"><div class="n">CCNA: Introduction to Networks</div><div class="i">Cisco Networking Academy</div><div class="d">مايو 2026</div><div class="h">موثّقة</div></div>
-      <div class="cert"><div class="n">CCNA: Introduction to Networks</div><div class="i">جامعة الابتكار</div><div class="d">مايو 2026</div><div class="h">كورس</div></div>
-      <div class="cert"><div class="n">Build with AI: Masr Edition</div><div class="i">Google for Developers × ITI</div><div class="d">2026</div><div class="h">حضور</div></div>
-      <div class="cert"><div class="n">تصميم UX / UI</div><div class="i">ITI — Information Technology Institute</div><div class="d">يوليو 2025</div><div class="h">60</div></div>
-      <div class="cert"><div class="n">برنامج InnovEgypt لريادة الأعمال</div><div class="i">ITIDA · TIEC · InnovEgypt</div><div class="d">2025</div><div class="h">45 + مشروع</div></div>
-      <div class="cert"><div class="n">تطوير تطبيقات الموبايل</div><div class="i">جامعة الابتكار</div><div class="d">أكتوبر 2025 – يناير 2026</div><div class="h">30</div></div>
-      <div class="cert"><div class="n">Linux Fundamentals (RH104)</div><div class="i">Red Hat Training</div><div class="d">أبريل 2026</div><div class="h">16</div></div>
-      <div class="cert"><div class="n">Intermediate SQL</div><div class="i">DataCamp</div><div class="d">أبريل 2026</div><div class="h">4</div></div>
-      <div class="cert"><div class="n">Introduction to SQL</div><div class="i">DataCamp</div><div class="d">فبراير 2026</div><div class="h">2</div></div>
-      <div class="cert"><div class="n">مقدمة في الذكاء الاصطناعي</div><div class="i">Simplilearn SkillUP</div><div class="d">أكتوبر 2026</div><div class="h">أونلاين</div></div>
-      <div class="cert"><div class="n">Getting Started with Cisco Packet Tracer</div><div class="i">Cisco Networking Academy</div><div class="d">مارس 2026</div><div class="h">كورس</div></div>
-      <div class="cert"><div class="n">دورات Youth Empowered</div><div class="i">Coca-Cola HBC Egypt</div><div class="d">—</div><div class="h">برنامج</div></div>
-      <div class="cert"><div class="n">أساسيات قواعد البيانات</div><div class="i">Oracle</div><div class="d">2026</div><div class="h">كورس</div></div>
+    <div class="certgrid">
+      <a class="certcard reveal" href="img/cert-01.webp" data-cert="0" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-01.webp" alt="تدريب الذكاء الاصطناعي التوليدي — Edrak for AI" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>تدريب الذكاء الاصطناعي التوليدي</b><i>Edrak for AI</i><i>مايو – يوليو 2026 · 126 ساعة</i></span></a>
+      <a class="certcard reveal" href="img/cert-02.webp" data-cert="1" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-02.webp" alt="برنامج تدريب تعلّم الآلة والذكاء الاصطناعي — CREATIVA Innovation Hub · ITIDA" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>برنامج تدريب تعلّم الآلة والذكاء الاصطناعي</b><i>CREATIVA Innovation Hub · ITIDA</i><i>2026 · 120 ساعة</i></span></a>
+      <a class="certcard reveal" href="img/cert-03.webp" data-cert="2" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-03.webp" alt="Huawei Big Data Associate — NTI · Huawei Egyptian Talent Academy" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Huawei Big Data Associate</b><i>NTI · Huawei Egyptian Talent Academy</i><i>يوليو 2026 · 80 ساعة · 98%</i></span></a>
+      <a class="certcard reveal" href="img/cert-04.webp" data-cert="3" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-04.webp" alt="HCIA-Big Data V3.5 — Huawei ICT Academy" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>HCIA-Big Data V3.5</b><i>Huawei ICT Academy</i><i>يوليو 2026 · كورس + اختبار</i></span></a>
+      <a class="certcard reveal" href="img/cert-05.webp" data-cert="4" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-05.webp" alt="Build with AI: Masr Edition — Google for Developers × ITI" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Build with AI: Masr Edition</b><i>Google for Developers × ITI</i><i>2026 · حضور</i></span></a>
+      <a class="certcard reveal" href="img/cert-06.webp" data-cert="5" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-06.webp" alt="CCNA: Introduction to Networks — Cisco Networking Academy" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>CCNA: Introduction to Networks</b><i>Cisco Networking Academy</i><i>مايو 2026 · موثّقة</i></span></a>
+      <a class="certcard reveal" href="img/cert-07.webp" data-cert="6" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-07.webp" alt="تصميم UX / UI — ITI — Information Technology Institute" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>تصميم UX / UI</b><i>ITI — Information Technology Institute</i><i>يوليو 2025 · 60 ساعة</i></span></a>
+      <a class="certcard reveal" href="img/cert-08.webp" data-cert="7" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-08.webp" alt="برنامج InnovEgypt لريادة الأعمال — ITIDA · TIEC · InnovEgypt" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>برنامج InnovEgypt لريادة الأعمال</b><i>ITIDA · TIEC · InnovEgypt</i><i>2025 · 45 ساعة + مشروع</i></span></a>
+      <a class="certcard reveal" href="img/cert-09.webp" data-cert="8" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-09.webp" alt="Intermediate SQL — DataCamp" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Intermediate SQL</b><i>DataCamp</i><i>أبريل 2026 · 4 ساعات</i></span></a>
+      <a class="certcard reveal" href="img/cert-10.webp" data-cert="9" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-10.webp" alt="Linux Fundamentals (RH104) — Red Hat Training" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Linux Fundamentals (RH104)</b><i>Red Hat Training</i><i>أبريل 2026 · 16 ساعة</i></span></a>
+      <a class="certcard reveal" href="img/cert-11.webp" data-cert="10" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-11.webp" alt="تطوير تطبيقات الموبايل — جامعة الابتكار" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>تطوير تطبيقات الموبايل</b><i>جامعة الابتكار</i><i>أكتوبر 2025 – يناير 2026 · 30 ساعة</i></span></a>
+      <a class="certcard reveal" href="img/cert-12.webp" data-cert="11" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-12.webp" alt="مقدمة في الذكاء الاصطناعي — Simplilearn SkillUP" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>مقدمة في الذكاء الاصطناعي</b><i>Simplilearn SkillUP</i><i>أكتوبر 2026 · كورس أونلاين</i></span></a>
+      <a class="certcard reveal" href="img/cert-13.webp" data-cert="12" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-13.webp" alt="Introduction to SQL — DataCamp" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Introduction to SQL</b><i>DataCamp</i><i>فبراير 2026 · ساعتان</i></span></a>
+      <a class="certcard reveal" href="img/cert-14.webp" data-cert="13" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-14.webp" alt="Getting Started with Cisco Packet Tracer — Cisco Networking Academy" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Getting Started with Cisco Packet Tracer</b><i>Cisco Networking Academy</i><i>مارس 2026 · كورس</i></span></a>
+      <a class="certcard reveal" href="img/cert-15.webp" data-cert="14" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-15.webp" alt="CCNA: Introduction to Networks — جامعة الابتكار" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>CCNA: Introduction to Networks</b><i>جامعة الابتكار</i><i>مايو 2026 · كورس</i></span></a>
+      <a class="certcard reveal" href="img/cert-16.webp" data-cert="15" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-16.webp" alt="دورات Youth Empowered — Coca-Cola HBC Egypt" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>دورات Youth Empowered</b><i>Coca-Cola HBC Egypt</i><i>2026 · برنامج</i></span></a>
     </div>
-
+    <p class="cert-note">أيضًا في الـ CV: أساسيات قواعد البيانات — Oracle، 2026.</p>
     <div class="recog">
       <div>
         <h3>التكريمات</h3>
@@ -728,5 +848,144 @@ h2{letter-spacing:0;line-height:1.25}
   });
 })();
 </script>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-card">
+    <button class="x" type="button" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="sheet-media" id="sheet-media"></div>
+    <div class="sheet-body">
+      <div class="sheet-kicker" id="sheet-kicker"></div>
+      <h3 id="sheet-title"></h3>
+      <p id="sheet-desc"></p>
+      <ul id="sheet-points"></ul>
+      <div class="sheet-chips" id="sheet-chips"></div>
+      <div class="sheet-links" id="sheet-links"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-card">
+    <button class="x" type="button" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lb-img"><img id="lb-img" src="" alt=""></div>
+    <div class="lb-bar">
+      <div class="lb-meta"><b id="lb-title"></b><i id="lb-meta"></i></div>
+      <div class="lb-nav">
+        <button type="button" id="lb-prev" aria-label="الشهادة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span class="lb-count" id="lb-count"></span>
+        <button type="button" id="lb-next" aria-label="الشهادة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>window.__PF__={"projects": [{"id": "crew", "title": "Crew", "year": "2026", "img": "img/p-crew.webp", "w": 830, "h": 520, "alt": "صفحة مستودع Crew على GitHub: backend بـ FastAPI لإنشاء موظفين من الذكاء الاصطناعي وتعيينهم وإدارتهم", "tag": null, "desc": "الـ backend لمنصّة تتيح للشركة إنشاء موظفين من الذكاء الاصطناعي وتعيينهم وإدارتهم: الوصف باللغة العادية يتحوّل إلى مواصفات منظّمة، والتعيين يشغّل وكيل LangGraph، وكل تغيير يُسجَّل.", "points": ["‏Gemini يحوّل الوصف باللغة العادية إلى مواصفات منظّمة EmployeeSpec ويتم التحقّق منها بـ Pydantic.", "التعيين يبني ويشغّل وكيل LangGraph، وحالة الموظف تنتقل من pending إلى hired.", "مصادقة JWT وكلمات مرور مُشفّرة بـ bcrypt، وتخزين على PostgreSQL، وسجل نشاط لكل إنشاء أو تعيين أو تغيير حالة.", "الـ backend مقسّم إلى توجيه وخدمات وCRUD ونماذج، فطبقة الـ API بلا منطق أعمال."], "chips": ["Python", "FastAPI", "PostgreSQL", "LangGraph", "Gemini"], "links": [["GitHub", "https://github.com/Rewan-Hany/Crew"]]}, {"id": "proofmesh", "title": "PROOFMESH", "year": "2026", "img": "img/p-proofmesh.webp", "w": 1200, "h": 675, "alt": "لوحة PROOFMESH: الادعاءات والأدلة والتصنيفات المستنتجة وتشغيلات الاستدلال", "tag": "الموقع الحيّ", "desc": "التحقّق من الادعاءات على أنطولوجيا OWL: كل ادعاء مرتبط بدليله، ومحرّك الاستدلال يحدّد إن كان مدعومًا أو مدحوضًا أو مختلطًا، مع البديهية التي بُني عليها الحكم.", "points": ["أنطولوجيا OWL باستدلال HermiT عبر Owlready2: ‏SupportedClaim وRefutedClaim وMixedEvidenceClaim وUnverifiedClaim.", "كل حكم يظهر البديهية التي بُني عليها، وليس تصنيفًا فقط.", "‏backend بـ FastAPI وPostgreSQL مع مصادقة JWT ومساحات عمل متعددة المستأجرين.", "النسخة الحيّة على استضافة مجانية تنام عند الخمول، فأول تحميل قد يستغرق دقيقة."], "chips": ["Protégé / OWL", "FastAPI", "PostgreSQL"], "links": [["الموقع الحيّ", "https://proofmesh-e8qr.onrender.com"]]}, {"id": "fillo", "title": "FILLO", "year": "2026", "img": "img/p-fillo.webp", "w": 830, "h": 520, "alt": "صفحة مستودع FILLO على GitHub: يقرأ الـ CV ويطابقه مع نموذج ويملأه دون إرساله", "tag": null, "desc": "يقرأ الـ CV بتقنية OCR، ويتيح تصحيح الاستخراج، ثم يملأ النماذج الإنجليزية والعربية على الويب دون إرسالها أبدًا.", "points": ["استخراج نص من ملفات PDF، وOCR للصور والماسحات.", "تضمينات MiniLM وخطوة إسناد بـ SciPy لمطابقة قيم الـ CV بحقول النموذج، ونظام ضبابي Mamdani يصنّف كل حقل: تلقائي أو مراجعة أو تخطٍّ.", "‏Playwright يملأ الحقول المدعومة ويتوقف قبل زر الإرسال.", "الملف الشخصي المحفوظ اختياري ومشفّر في المتصفح بـ AES-GCM."], "chips": ["Python", "OCR", "Playwright", "scikit-fuzzy"], "links": [["GitHub", "https://github.com/Rewan-Hany/Fillo"]]}, {"id": "agentraa", "title": "AGENT-RAA: Shadows of AI", "year": "2026", "img": "img/p-agentraa.webp", "w": 1200, "h": 675, "alt": "صورة من لعبة AGENT-RAA: غرفة معبد مضاءة من الكاميرا العالية", "tag": "اللعبة", "desc": "لعبة ألغاز ثلاثية الأبعاد بـ Python وPanda3D. الوكيل المساعد داخل اللعبة A.I.R.I.S. يخطط مساره بين الغرف باستخدام BFS وA*.", "points": ["خمس عشرة غرفة في ثلاثة عصور، مبنية على الضوء والمرايا والظلال والمنصّات المتحركة.", "بحث BFS وA* وDFS وGreedy على مخطط الغرف، فيمكن حل اللغز نفسه بأربع طرق ومقارنة التكلفة.", "‏A.I.R.I.S. يعيد الحساب بعد كل حركة، والتلميحات والحلول الكاملة مسموعة بالعربية المصرية.", "أنطولوجيا OWL باستدلال HermiT تغذّي ما يعرفه الوكيل عن الغرفة."], "chips": ["Python", "Panda3D", "BFS", "A*"], "links": [["GitHub", "https://github.com/Rewan-Hany/AGENT-RAA"]]}, {"id": "physio", "title": "Physio Monitor AI", "year": "2026", "img": "img/p-physio.webp", "w": 1200, "h": 675, "alt": "الصفحة الرئيسية لـ Physio Monitor AI: مؤشرات حيوية ورؤية بالكاميرا وعدّادات البيانات بجانب قلب ورئتين ثلاثي الأبعاد", "tag": "الموقع الحيّ", "desc": "واجهة تطبيق لمتابعة العلاج الطبيعي: مؤشرات حيوية مباشرة، وعدّ التكرارات عبر الكاميرا، وتقارير PDF للمرضى.", "points": ["خمس وحدات إكلينيكية: المراقبة المباشرة، والرؤية بالذكاء الاصطناعي والتأهيل، وسجلات المرضى وتقارير PDF، والمتنبئ الإكلينيكي، وتحليلات البيانات.", "تتبّع وضعية الجسم بـ MediaPipe مع زوايا المفاصل وعدّ التكرارات ومقارنة الجانبين.", "قلب ثلاثي الأبعاد قابل للتدوير في المراقبة المباشرة، يتحرّك مع قراءات الجلسة.", "عربي وإنجليزي، فاتح وداكن، ومنشور على Cloudflare Pages ليتمكّن فريق المشروع من فتحه من لينك."], "chips": ["React", "MediaPipe"], "links": [["الموقع الحيّ", "https://physio-monitor-ai.pages.dev"]]}, {"id": "ugentix", "title": "UGENTIX", "year": "2026", "img": "img/p-ugentix.webp", "w": 1200, "h": 909, "alt": "معالج اختبار UGENTIX مع اختيار الوضع بالذكاء الاصطناعي", "tag": "صورة من التطبيق", "desc": "منصّة يشغّل فيها مستخدمون محاكىون موقعًا ويصطدمون بمشكلاته ويسجّلونها. فريق من أربعة؛ أعمل على الواجهة: لوحة التحكم، ومعالج الاختبار، والمشكلات، والتقارير.", "points": ["أربع شخصيات — مستكشِف، وموجّه بالهدف، ومُحبَط، ووصولية — كل واحدة تختار خطوتها التالية من لقطة للصفحة.", "كل مشكلة تحمل الصفحة والسلوك الملاحَظ وخطوات إعادة الإنتاج وصورة.", "مؤشرات أداء على مستوى الصفحة تُجمع أثناء تحرّك الزوار، وليس في اختبار حمل منفصل.", "إعادة الاختبار بعد الإصلاح ومقارنة النتائج. فريق من أربعة وأنا على الواجهة."], "chips": ["React", "Vite", "FastAPI", "SQLite"], "links": [["GitHub", "https://github.com/Rewan-Hany/UGENTIX"]]}, {"id": "proofit", "title": "Proofit", "year": "2026", "img": null, "w": null, "h": null, "alt": "", "tag": "", "desc": "منصّة توظيف وتقييم مهارات بالذكاء الاصطناعي تربط المتقدّمين والشركات وتحديات قائمة على المهام. قدت الـ UI/UX من البداية للنهاية في Figma وحدّدت كيف تُغذّي درجات المهام ترتيب المتقدّمين.", "points": ["مسارات المتقدّم والشركة والتحديات مصمّمة من البداية للنهاية في Figma.", "تحديد كيف تُغذّي درجات المهام ترتيب المتقدّمين.", "نماذج أولية في Android Studio لجانب المتقدّم."], "chips": ["Figma", "Android Studio", "System design", "AI evaluation"], "links": []}, {"id": "roots", "title": "Roots & Routes", "year": "2026", "img": null, "w": null, "h": null, "alt": "", "tag": "", "desc": "شبكة مؤسسية على ثلاثة مواقع في Cisco Packet Tracer: VLANs وOSPF وHSRP وNAT/PAT وIPSec VPN وQoS وVoIP، مع مخطط SQL Server موزّع وتحويل تلقائي عند الفشل بين عُقد القاهرة والجيزة وسيناء.", "points": ["ثلاثة مواقع في Cisco Packet Tracer: VLANs وOSPF وHSRP وNAT/PAT وIPSec VPN وQoS وVoIP.", "مخطط SQL Server موزّع بين عُقد القاهرة والجيزة وسيناء مع تحويل تلقائي عند الفشل."], "chips": ["Cisco IOS", "Packet Tracer", "OSPF", "SQL Server"], "links": []}, {"id": "memory", "title": "Smart Memory City", "year": "2026", "img": null, "w": null, "h": null, "alt": "", "tag": "", "desc": "أداة تصوير لتخصيص الذاكرة في أنظمة التشغيل: First Fit وBest Fit وWorst Fit بـ Python، وكل استراتيجية مكتوبة كدالة مستقلة قابلة لإعادة الاستخدام تستدعيها الواجهة.", "points": ["‏First Fit وBest Fit وWorst Fit بـ Python، وكل استراتيجية دالة مستقلة قابلة لإعادة الاستخدام.", "أداة تصوير تُظهر انقسام كتل الذاكرة ودمجها مع وصول الطلبات."], "chips": ["Python", "Algorithms", "Operating systems"], "links": []}], "certs": [{"img": "img/cert-01.webp", "name": "تدريب الذكاء الاصطناعي التوليدي", "issuer": "Edrak for AI", "date": "مايو – يوليو 2026", "hours": "126 ساعة"}, {"img": "img/cert-02.webp", "name": "برنامج تدريب تعلّم الآلة والذكاء الاصطناعي", "issuer": "CREATIVA Innovation Hub · ITIDA", "date": "2026", "hours": "120 ساعة"}, {"img": "img/cert-03.webp", "name": "Huawei Big Data Associate", "issuer": "NTI · Huawei Egyptian Talent Academy", "date": "يوليو 2026", "hours": "80 ساعة · 98%"}, {"img": "img/cert-04.webp", "name": "HCIA-Big Data V3.5", "issuer": "Huawei ICT Academy", "date": "يوليو 2026", "hours": "كورس + اختبار"}, {"img": "img/cert-05.webp", "name": "Build with AI: Masr Edition", "issuer": "Google for Developers × ITI", "date": "2026", "hours": "حضور"}, {"img": "img/cert-06.webp", "name": "CCNA: Introduction to Networks", "issuer": "Cisco Networking Academy", "date": "مايو 2026", "hours": "موثّقة"}, {"img": "img/cert-07.webp", "name": "تصميم UX / UI", "issuer": "ITI — Information Technology Institute", "date": "يوليو 2025", "hours": "60 ساعة"}, {"img": "img/cert-08.webp", "name": "برنامج InnovEgypt لريادة الأعمال", "issuer": "ITIDA · TIEC · InnovEgypt", "date": "2025", "hours": "45 ساعة + مشروع"}, {"img": "img/cert-09.webp", "name": "Intermediate SQL", "issuer": "DataCamp", "date": "أبريل 2026", "hours": "4 ساعات"}, {"img": "img/cert-10.webp", "name": "Linux Fundamentals (RH104)", "issuer": "Red Hat Training", "date": "أبريل 2026", "hours": "16 ساعة"}, {"img": "img/cert-11.webp", "name": "تطوير تطبيقات الموبايل", "issuer": "جامعة الابتكار", "date": "أكتوبر 2025 – يناير 2026", "hours": "30 ساعة"}, {"img": "img/cert-12.webp", "name": "مقدمة في الذكاء الاصطناعي", "issuer": "Simplilearn SkillUP", "date": "أكتوبر 2026", "hours": "كورس أونلاين"}, {"img": "img/cert-13.webp", "name": "Introduction to SQL", "issuer": "DataCamp", "date": "فبراير 2026", "hours": "ساعتان"}, {"img": "img/cert-14.webp", "name": "Getting Started with Cisco Packet Tracer", "issuer": "Cisco Networking Academy", "date": "مارس 2026", "hours": "كورس"}, {"img": "img/cert-15.webp", "name": "CCNA: Introduction to Networks", "issuer": "جامعة الابتكار", "date": "مايو 2026", "hours": "كورس"}, {"img": "img/cert-16.webp", "name": "دورات Youth Empowered", "issuer": "Coca-Cola HBC Egypt", "date": "2026", "hours": "برنامج"}], "labels": {"count": "مشروع"}};</script>
+
+<script>
+(function(){
+  var D=window.__PF__; if(!D) return;
+  var L=document.documentElement.getAttribute('lang')==='ar';
+  var byId={}; D.projects.forEach(function(p){byId[p.id]=p;});
+
+  var fbtns=[].slice.call(document.querySelectorAll('.fbtn'));
+  var cards=[].slice.call(document.querySelectorAll('#work .card'));
+  var status=document.getElementById('filter-status');
+  fbtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-filter'), n=0;
+      fbtns.forEach(function(o){o.setAttribute('aria-pressed', o===b?'true':'false');});
+      cards.forEach(function(c){
+        var show=(f==='all'||c.getAttribute('data-cat')===f);
+        c.hidden=!show;
+        if(show){n++;c.classList.add('in');}
+      });
+      if(status){status.textContent=n+' '+(L?'مشروع':'projects');}
+    });
+  });
+
+  var sheet=document.getElementById('sheet');
+  function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+  function openSheet(id){
+    var p=byId[id]; if(!p||!sheet||!sheet.showModal) return;
+    var media=document.getElementById('sheet-media'); media.innerHTML='';
+    if(p.img){
+      var im=el('img'); im.src=p.img; im.alt=p.alt; im.width=p.w; im.height=p.h; media.appendChild(im);
+      media.style.display='';
+    } else { media.style.display='none'; }
+    document.getElementById('sheet-kicker').textContent=p.tag||'';
+    document.getElementById('sheet-title').textContent=p.title+(p.year?' · '+p.year:'');
+    document.getElementById('sheet-desc').textContent=p.desc;
+    var ul=document.getElementById('sheet-points'); ul.innerHTML='';
+    (p.points||[]).forEach(function(t){ul.appendChild(el('li',null,t));});
+    var ch=document.getElementById('sheet-chips'); ch.innerHTML='';
+    (p.chips||[]).forEach(function(t){ch.appendChild(el('span','chip',t));});
+    var lk=document.getElementById('sheet-links'); lk.innerHTML='';
+    (p.links||[]).forEach(function(l){
+      var a=el('a','btn',l[0]+' ↗'); a.href=l[1]; a.target='_blank'; a.rel='noopener'; lk.appendChild(a);
+    });
+    lk.style.display=(p.links&&p.links.length)?'':'none';
+    sheet.showModal();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-open]'):null;
+    if(!t) return;
+    e.preventDefault(); openSheet(t.getAttribute('data-open'));
+  });
+
+  var lb=document.getElementById('lightbox'), idx=0;
+  var lbImg=document.getElementById('lb-img'), lbTitle=document.getElementById('lb-title'),
+      lbMeta=document.getElementById('lb-meta'), lbCount=document.getElementById('lb-count');
+  function renderLb(){
+    var c=D.certs[idx]; if(!c) return;
+    lbImg.src=c.img; lbImg.alt=c.name+' — '+c.issuer;
+    lbTitle.textContent=c.name; lbMeta.textContent=c.issuer+' · '+c.date+' · '+c.hours;
+    lbCount.textContent=(idx+1)+' / '+D.certs.length;
+  }
+  function openLb(i){ if(!lb||!lb.showModal) return; idx=i; renderLb(); lb.showModal(); }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-cert]'):null;
+    if(!t) return;
+    e.preventDefault(); openLb(parseInt(t.getAttribute('data-cert'),10)||0);
+  });
+  function step(d){ idx=(idx+d+D.certs.length)%D.certs.length; renderLb(); }
+  var prev=document.getElementById('lb-prev'), next=document.getElementById('lb-next');
+  if(prev) prev.addEventListener('click',function(){step(-1);});
+  if(next) next.addEventListener('click',function(){step(1);});
+  document.addEventListener('keydown',function(e){
+    if(!lb||!lb.open) return;
+    if(e.key==='ArrowRight'){step(L?-1:1);}
+    if(e.key==='ArrowLeft'){step(L?1:-1);}
+  });
+
+  [].slice.call(document.querySelectorAll('dialog')).forEach(function(d){
+    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+    [].slice.call(d.querySelectorAll('[data-close]')).forEach(function(b){
+      b.addEventListener('click',function(){ d.close(); });
+    });
+  });
+
+  var rev=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.05});
+    rev.forEach(function(x){io.observe(x);});
+    var links={};
+    [].slice.call(document.querySelectorAll('nav a[href^="#"]')).forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        var a=links[en.target.id]; if(!a||!en.isIntersecting) return;
+        Object.keys(links).forEach(function(k){links[k].removeAttribute('aria-current');});
+        a.setAttribute('aria-current','true');
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    [].slice.call(document.querySelectorAll('main section[id]')).forEach(function(s){io2.observe(s);});
+  } else { rev.forEach(function(x){x.classList.add('in');}); }
+  var hdr=document.querySelector('header');
+  function onScroll(){ if(hdr){ hdr.classList.toggle('scrolled', window.scrollY>8); } }
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+
 </body>
 </html>
