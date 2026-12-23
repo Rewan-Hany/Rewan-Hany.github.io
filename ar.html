@@ -362,6 +362,7 @@ dialog::backdrop{background:rgba(8,10,14,.6)}
 .x{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;z-index:3;transition:background .18s,border-color .18s}
 .x:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .x svg{width:15px;height:15px}
+#sheet .x{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
 .lb-card{width:min(1020px,94vw);max-height:92vh;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;animation:pop .22s ease;position:relative}
 .lb-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px;background:#fff}
 .lb-img img{max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain}
@@ -925,6 +926,7 @@ dialog::backdrop{background:rgba(8,10,14,.6)}
     });
     lk.style.display=(p.links&&p.links.length)?'':'none';
     sheet.showModal();
+    var sc=sheet.querySelector('.sheet-card'); if(sc) sc.scrollTop=0;
   }
   document.addEventListener('click',function(e){
     var t=e.target.closest?e.target.closest('[data-open]'):null;
