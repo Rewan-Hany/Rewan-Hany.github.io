@@ -541,8 +541,8 @@ footer{padding:40px 0 56px;color:var(--muted);font-family:var(--mono);font-size:
     try { init(buildFromImage(img)); }
     catch (err) { if (hint) hint.textContent = 'open this page from its web address to see the portrait'; }
   });
-  img.onerror = () => { if (hint) hint.textContent = 'add your photo as assets/photo.jpg'; };
-  img.src = 'assets/photo.jpg?v=' + Date.now();
+  img.onerror = () => { if (hint) hint.textContent = 'add your photo as photo.jpg'; };
+  img.src = 'photo.jpg?v=' + Date.now();
 
   // terminal typing
   const lines = (ME.terminal && ME.terminal.length) ? ME.terminal : ['whoami'];
