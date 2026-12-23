@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rewan Hany · روان هاني — AI &amp; Robotics · Software · UI/UX</title>
@@ -291,6 +292,96 @@ footer{padding:34px 0 44px;display:flex;justify-content:space-between;gap:16px;f
 [dir="rtl"] .skip:focus{right:16px;left:auto}
 [dir="rtl"] .portrait .frame::after{inset:10px}
 @media(max-width:820px){[dir="rtl"] .cert .h{text-align:right}}
+
+/* ===== media, filters, dialogs — added for project and certificate images ===== */
+.js-only{display:none}
+html.js .js-only{display:inline-flex}
+.filters{display:none;flex-wrap:wrap;gap:8px;margin:0 0 26px;align-items:center}
+html.js .filters{display:flex}
+.fbtn{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:4px;cursor:pointer;transition:border-color .18s,background .18s,color .18s;display:inline-flex;align-items:center;gap:7px}
+.fbtn:hover{border-color:var(--line-hover);color:var(--ink)}
+.fbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.fbtn i{font-style:normal;opacity:.55;font-size:10.5px}
+[dir="rtl"] .fbtn{letter-spacing:0;text-transform:none;font-size:12.5px}
+
+.grid .card{padding:0;gap:0;overflow:hidden}
+.thumb{position:relative;display:block;overflow:hidden;background:var(--paper-2);border-bottom:1px solid var(--line);aspect-ratio:16/10}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .65s cubic-bezier(.2,.65,.2,1)}
+.thumb:hover img,.thumb:focus-visible img{transform:scale(1.04)}
+.thumb .tag{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.94);color:#101114;padding:4px 7px;border-radius:3px;line-height:1.4}
+[dir="rtl"] .thumb .tag{left:auto;right:10px;letter-spacing:0;text-transform:none;font-size:11px}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:11px;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.more{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:6px 10px;border-radius:4px;cursor:pointer;transition:border-color .18s,color .18s}
+.more:hover{border-color:var(--accent);color:var(--accent)}
+[dir="rtl"] .more{letter-spacing:0;text-transform:none;font-size:12.5px}
+.plate{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(150deg,var(--tint),var(--paper-2) 72%);position:relative;overflow:hidden}
+.plate .mark{font-family:var(--tight);font-weight:600;font-size:clamp(32px,4.4vw,46px);letter-spacing:-.04em;color:var(--accent);line-height:1}
+.plate .plate-stack{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[dir="rtl"] .plate .plate-stack{letter-spacing:0;text-transform:none}
+.plate::after{content:"";position:absolute;right:-56px;bottom:-56px;width:150px;height:150px;border:1px solid var(--line);transform:rotate(45deg)}
+[dir="rtl"] .plate::after{right:auto;left:-56px}
+
+html.js .reveal{opacity:0;transform:translateY(16px)}
+html.js .reveal.in{opacity:1;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+html.js .grid .card.reveal.in:hover{transform:translateY(-2px)}
+
+header.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px rgba(16,17,20,.06)}
+nav a[aria-current="true"]{color:var(--accent);border-color:var(--accent)}
+
+dialog{margin:auto;border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(8,10,14,.6)}
+.sheet-card{width:min(880px,92vw);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);position:relative;animation:pop .26s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sheet-media{aspect-ratio:16/9;background:var(--paper-2);border-bottom:1px solid var(--line);overflow:hidden}
+.sheet-media img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.sheet-body{padding:26px 30px 30px}
+.sheet-body h3{font-family:var(--tight);font-size:clamp(21px,2.4vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.sheet-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+[dir="rtl"] .sheet-kicker{letter-spacing:0;text-transform:none}
+.sheet-body p{margin-top:12px;font-size:15.5px;color:var(--ink-2)}
+.sheet-body ul{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.sheet-body li{position:relative;padding-left:18px;font-size:15px;color:var(--ink-2)}
+.sheet-body li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:1px;background:var(--muted)}
+[dir="rtl"] .sheet-body li{padding-left:0;padding-right:18px}
+[dir="rtl"] .sheet-body li::before{left:auto;right:0}
+.sheet-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.sheet-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.x{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;z-index:3;transition:background .18s,border-color .18s}
+.x:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.x svg{width:15px;height:15px}
+.lb-card{width:min(1020px,94vw);max-height:92vh;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;animation:pop .22s ease;position:relative}
+.lb-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px;background:#fff}
+.lb-img img{max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-top:1px solid var(--line);background:var(--card)}
+.lb-meta b{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.lb-meta i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.lb-nav{display:flex;align-items:center;gap:8px}
+.lb-nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .18s,color .18s}
+.lb-nav button:hover{border-color:var(--accent);color:var(--accent)}
+.lb-nav button svg{width:15px;height:15px}
+.lb-count{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:44px;text-align:center}
+
+.certgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1040px){.certgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.certgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.certcard{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);overflow:hidden;transition:border-color .18s,transform .18s;text-align:inherit}
+.certcard:hover{border-color:var(--line-hover);transform:translateY(-2px)}
+.certcard .shot{aspect-ratio:4/3;background:#fbfbf9;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+.certcard img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease}
+.certcard:hover img{transform:scale(1.02)}
+.certcard .meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.certcard .meta b{font-size:13px;font-weight:600;line-height:1.35;color:var(--ink)}
+.certcard .meta i{font-style:normal;font-size:11px;font-family:var(--mono);color:var(--muted);line-height:1.5}
+.cert-note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1;transform:none}
+  html.js .reveal.in{transition:none}
+  .thumb img,.certcard img{transition:none}
+  .sheet-card,.lb-card{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -392,60 +483,91 @@ footer{padding:34px 0 44px;display:flex;justify-content:space-between;gap:16px;f
         <p class="sec-sub">Built for courses, for teams, and because the problem was interesting.</p>
       </div>
     </div>
+    <div class="filters" role="group" aria-label="Filter projects by type"><button class="fbtn" type="button" data-filter="all" aria-pressed="true">All <i>9</i></button><button class="fbtn" type="button" data-filter="ai" aria-pressed="false">AI &amp; ML <i>4</i></button><button class="fbtn" type="button" data-filter="software" aria-pressed="false">Software <i>3</i></button><button class="fbtn" type="button" data-filter="design" aria-pressed="false">Design <i>1</i></button><button class="fbtn" type="button" data-filter="systems" aria-pressed="false">Systems <i>1</i></button></div>
+    <p class="sr" id="filter-status" aria-live="polite"></p>
     <div class="grid">
-
-      <article class="card">
-        <div class="card-top"><h3>Crew</h3><span class="yr">2026</span></div>
-        <p>Backend for a platform where a company creates, hires and manages AI employees: a plain-language description becomes a structured spec, hiring starts a LangGraph agent, and every change is logged.</p>
-        <a class="repo" href="https://github.com/Rewan-Hany/Crew" target="_blank" rel="noopener">github.com/Rewan-Hany/Crew ↗</a>
-        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">LangGraph</span><span class="chip">Gemini</span></div>
+      <article class="card reveal" data-cat="ai" id="p-crew">
+        <a class="thumb" href="img/p-crew.webp" data-open="crew" aria-label="Open project details: Crew"><img src="img/p-crew.webp" alt="Crew repository page on GitHub: FastAPI backend for creating, hiring and managing AI employees" width="830" height="520" loading="lazy" decoding="async"></a>
+        <div class="card-body">
+          <div class="card-top"><h3>Crew</h3><span class="yr">2026</span></div>
+          <p>Backend for a platform where a company creates, hires and manages AI employees: a plain-language description becomes a structured spec, hiring starts a LangGraph agent, and every change is logged.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">LangGraph</span><span class="chip">Gemini</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="crew">Details</button><a class="repo" href="https://github.com/Rewan-Hany/Crew" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>PROOFMESH</h3><span class="yr">2026</span></div>
-        <p>Claim verification on an OWL ontology: every claim is tied to its evidence, and a reasoner reports whether it is supported, refuted or mixed, with the axiom behind the verdict.</p>
-        <div class="chips"><span class="chip">Protégé / OWL</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span></div>
+<article class="card reveal" data-cat="ai" id="p-proofmesh">
+        <a class="thumb" href="img/p-proofmesh.webp" data-open="proofmesh" aria-label="Open project details: PROOFMESH"><img src="img/p-proofmesh.webp" alt="PROOFMESH dashboard: claims, evidence, inferred classifications and reasoning runs" width="1200" height="675" loading="lazy" decoding="async"><span class="tag">Live app</span></a>
+        <div class="card-body">
+          <div class="card-top"><h3>PROOFMESH</h3><span class="yr">2026</span></div>
+          <p>Claim verification on an OWL ontology: every claim is tied to its evidence, and a reasoner reports whether it is supported, refuted or mixed, with the axiom behind the verdict.</p>
+          <div class="chips"><span class="chip">Protégé / OWL</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="proofmesh">Details</button><a class="repo" href="https://proofmesh-e8qr.onrender.com" target="_blank" rel="noopener">Live site ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>FILLO</h3><span class="yr">2026</span></div>
-        <p>Reads a CV with OCR, lets you correct the parse, then fills English and Arabic web forms and never submits them.</p>
-        <a class="repo" href="https://github.com/Rewan-Hany/Fillo" target="_blank" rel="noopener">github.com/Rewan-Hany/Fillo ↗</a>
-        <div class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">Playwright</span><span class="chip">scikit-fuzzy</span></div>
+<article class="card reveal" data-cat="software" id="p-fillo">
+        <a class="thumb" href="img/p-fillo.webp" data-open="fillo" aria-label="Open project details: FILLO"><img src="img/p-fillo.webp" alt="FILLO repository page on GitHub: reads a CV, matches it to a form and fills it without submitting" width="830" height="520" loading="lazy" decoding="async"></a>
+        <div class="card-body">
+          <div class="card-top"><h3>FILLO</h3><span class="yr">2026</span></div>
+          <p>Reads a CV with OCR, lets you correct the parse, then fills English and Arabic web forms and never submits them.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">Playwright</span><span class="chip">scikit-fuzzy</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="fillo">Details</button><a class="repo" href="https://github.com/Rewan-Hany/Fillo" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>AGENT-RAA: Shadows of AI</h3><span class="yr">2026</span></div>
-        <p>A 3D puzzle game in Python and Panda3D. A.I.R.I.S., the in-game helper agent, plans its route through the rooms with BFS and A*.</p>
-        <a class="repo" href="https://github.com/Rewan-Hany/AGENT-RAA" target="_blank" rel="noopener">github.com/Rewan-Hany/AGENT-RAA ↗</a>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Panda3D</span><span class="chip">BFS</span><span class="chip">A*</span></div>
+<article class="card reveal" data-cat="ai" id="p-agentraa">
+        <a class="thumb" href="img/p-agentraa.webp" data-open="agentraa" aria-label="Open project details: AGENT-RAA: Shadows of AI"><img src="img/p-agentraa.webp" alt="AGENT-RAA game screenshot: a lit temple room seen from the high camera" width="1200" height="675" loading="lazy" decoding="async"><span class="tag">Game</span></a>
+        <div class="card-body">
+          <div class="card-top"><h3>AGENT-RAA: Shadows of AI</h3><span class="yr">2026</span></div>
+          <p>A 3D puzzle game in Python and Panda3D. A.I.R.I.S., the in-game helper agent, plans its route through the rooms with BFS and A*.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Panda3D</span><span class="chip">BFS</span><span class="chip">A*</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="agentraa">Details</button><a class="repo" href="https://github.com/Rewan-Hany/AGENT-RAA" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>Physio Monitor AI</h3><span class="yr">2026</span></div>
-        <p>Front end for a physiotherapy monitoring app: live vitals, camera-based repetition counting and PDF patient reports.</p>
-        <div class="chips"><span class="chip">React</span><span class="chip">MediaPipe</span></div>
+<article class="card reveal" data-cat="ai" id="p-physio">
+        <a class="thumb" href="img/p-physio.webp" data-open="physio" aria-label="Open project details: Physio Monitor AI"><img src="img/p-physio.webp" alt="Physio Monitor AI home page: live vitals, camera vision and dataset counters beside a 3D heart and lungs render" width="1200" height="675" loading="lazy" decoding="async"><span class="tag">Live app</span></a>
+        <div class="card-body">
+          <div class="card-top"><h3>Physio Monitor AI</h3><span class="yr">2026</span></div>
+          <p>Front end for a physiotherapy monitoring app: live vitals, camera-based repetition counting and PDF patient reports.</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">MediaPipe</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="physio">Details</button><a class="repo" href="https://physio-monitor-ai.pages.dev" target="_blank" rel="noopener">Live site ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>UGENTIX</h3><span class="yr">2026</span></div>
-        <p>A platform where simulated users run a website, hit the rough edges and file the issues. Team of four; I work on the front end: dashboard, test wizard, issues and reports.</p>
-        <a class="repo" href="https://github.com/Rewan-Hany/UGENTIX" target="_blank" rel="noopener">github.com/Rewan-Hany/UGENTIX ↗</a>
-        <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">FastAPI</span><span class="chip">SQLite</span></div>
+<article class="card reveal" data-cat="software" id="p-ugentix">
+        <a class="thumb" href="img/p-ugentix.webp" data-open="ugentix" aria-label="Open project details: UGENTIX"><img src="img/p-ugentix.webp" alt="UGENTIX test wizard with the AI mode selected" width="1200" height="909" loading="lazy" decoding="async"><span class="tag">App screenshot</span></a>
+        <div class="card-body">
+          <div class="card-top"><h3>UGENTIX</h3><span class="yr">2026</span></div>
+          <p>A platform where simulated users run a website, hit the rough edges and file the issues. Team of four; I work on the front end: dashboard, test wizard, issues and reports.</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">FastAPI</span><span class="chip">SQLite</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="ugentix">Details</button><a class="repo" href="https://github.com/Rewan-Hany/UGENTIX" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>Proofit</h3><span class="yr">2026</span></div>
-        <p>An AI hiring and skill-evaluation platform across candidates, companies and task-based challenges. I led the UI/UX end to end in Figma and defined how task scores feed candidate ranking.</p>
-        <div class="chips"><span class="chip">Figma</span><span class="chip">Android Studio</span><span class="chip">System design</span><span class="chip">AI evaluation</span></div>
+<article class="card reveal" data-cat="design" id="p-proofit">
+        <div class="plate"><span class="mark">PR</span><span class="plate-stack">Figma · Android Studio · AI evaluation</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>Proofit</h3><span class="yr">2026</span></div>
+          <p>An AI hiring and skill-evaluation platform across candidates, companies and task-based challenges. I led the UI/UX end to end in Figma and defined how task scores feed candidate ranking.</p>
+          <div class="chips"><span class="chip">Figma</span><span class="chip">Android Studio</span><span class="chip">System design</span><span class="chip">AI evaluation</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="proofit">Details</button></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>Roots &amp; Routes</h3><span class="yr">2026</span></div>
-        <p>An enterprise network across three sites in Cisco Packet Tracer: VLANs, OSPF, HSRP, NAT/PAT, IPSec VPN, QoS and VoIP, with a distributed SQL Server schema and automatic failover across Cairo, Giza and Sinai nodes.</p>
-        <div class="chips"><span class="chip">Cisco IOS</span><span class="chip">Packet Tracer</span><span class="chip">OSPF</span><span class="chip">SQL Server</span></div>
+<article class="card reveal" data-cat="systems" id="p-roots">
+        <div class="plate"><span class="mark">R&R</span><span class="plate-stack">Cisco IOS · Packet Tracer · SQL Server</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>Roots &amp; Routes</h3><span class="yr">2026</span></div>
+          <p>An enterprise network across three sites in Cisco Packet Tracer: VLANs, OSPF, HSRP, NAT/PAT, IPSec VPN, QoS and VoIP, with a distributed SQL Server schema and automatic failover across Cairo, Giza and Sinai nodes.</p>
+          <div class="chips"><span class="chip">Cisco IOS</span><span class="chip">Packet Tracer</span><span class="chip">OSPF</span><span class="chip">SQL Server</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="roots">Details</button></div>
+        </div>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>Smart Memory City</h3><span class="yr">2026</span></div>
-        <p>A visualiser for OS memory allocation: First Fit, Best Fit and Worst Fit in Python, each strategy written as its own reusable function the interface can call.</p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Algorithms</span><span class="chip">Operating systems</span></div>
+<article class="card reveal" data-cat="software" id="p-memory">
+        <div class="plate"><span class="mark">SMC</span><span class="plate-stack">Python · Algorithms · Operating systems</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>Smart Memory City</h3><span class="yr">2026</span></div>
+          <p>A visualiser for OS memory allocation: First Fit, Best Fit and Worst Fit in Python, each strategy written as its own reusable function the interface can call.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Algorithms</span><span class="chip">Operating systems</span></div>
+          <div class="card-foot"><button class="more js-only" type="button" data-open="memory">Details</button></div>
+        </div>
       </article>
-
     </div>
-
     <div class="also">
       <b>Also built:</b> Smart Attendance System · Image Processing with MATLAB · 8-bit ALU simulation · three Android applications · 4–5 Figma UI/UX prototypes · LFSR generator · CPU architecture simulation.
     </div>
@@ -558,7 +680,7 @@ footer{padding:34px 0 44px;display:flex;justify-content:space-between;gap:16px;f
       <div class="sec-num"><b>05</b> — Credentials</div>
       <div>
         <h2>Certificates</h2>
-        <p class="sec-sub">Every certificate, with the issuing organisation, the date and the hours behind it.</p>
+        <p class="sec-sub">Each certificate with its scan, the issuing organisation, the date and the hours behind it.</p>
       </div>
     </div>
 
@@ -568,27 +690,25 @@ footer{padding:34px 0 44px;display:flex;justify-content:space-between;gap:16px;f
       <div class="stat"><b>12+</b><span>Issuing organisations</span></div>
     </div>
 
-    <div class="certs">
-      <div class="cert head"><div>Certificate</div><div>Issued by</div><div>Date</div><div>Hours</div></div>
-      <div class="cert"><div class="n">Generative AI Internship</div><div class="i">Edrak for AI</div><div class="d">May – Jul 2026</div><div class="h">126</div></div>
-      <div class="cert"><div class="n">Machine Learning &amp; AI Training Program</div><div class="i">CREATIVA Innovation Hub · ITIDA</div><div class="d">2026</div><div class="h">120</div></div>
-      <div class="cert"><div class="n">Huawei Big Data Associate</div><div class="i">NTI · Huawei Egyptian Talent Academy</div><div class="d">Jul 2026</div><div class="h">80 · 98%</div></div>
-      <div class="cert"><div class="n">HCIA-Big Data V3.5</div><div class="i">Huawei ICT Academy</div><div class="d">Jul 2026</div><div class="h">course + exam</div></div>
-      <div class="cert"><div class="n">CCNA: Introduction to Networks</div><div class="i">Cisco Networking Academy</div><div class="d">May 2026</div><div class="h">verified</div></div>
-      <div class="cert"><div class="n">CCNA: Introduction to Networks</div><div class="i">Innovation University</div><div class="d">May 2026</div><div class="h">course</div></div>
-      <div class="cert"><div class="n">Build with AI: Masr Edition</div><div class="i">Google for Developers × ITI</div><div class="d">2026</div><div class="h">attendance</div></div>
-      <div class="cert"><div class="n">UX / UI Design</div><div class="i">ITI — Information Technology Institute</div><div class="d">Jul 2025</div><div class="h">60</div></div>
-      <div class="cert"><div class="n">InnovEgypt Entrepreneurship Program</div><div class="i">ITIDA · TIEC · InnovEgypt</div><div class="d">2025</div><div class="h">45 + project</div></div>
-      <div class="cert"><div class="n">Mobile Application Development</div><div class="i">Innovation University</div><div class="d">Oct 2025 – Jan 2026</div><div class="h">30</div></div>
-      <div class="cert"><div class="n">Linux Fundamentals (RH104)</div><div class="i">Red Hat Training</div><div class="d">Apr 2026</div><div class="h">16</div></div>
-      <div class="cert"><div class="n">Intermediate SQL</div><div class="i">DataCamp</div><div class="d">Apr 2026</div><div class="h">4</div></div>
-      <div class="cert"><div class="n">Introduction to SQL</div><div class="i">DataCamp</div><div class="d">Feb 2026</div><div class="h">2</div></div>
-      <div class="cert"><div class="n">Introduction to Artificial Intelligence</div><div class="i">Simplilearn SkillUP</div><div class="d">Oct 2026</div><div class="h">online</div></div>
-      <div class="cert"><div class="n">Getting Started with Cisco Packet Tracer</div><div class="i">Cisco Networking Academy</div><div class="d">Mar 2026</div><div class="h">course</div></div>
-      <div class="cert"><div class="n">Youth Empowered Courses</div><div class="i">Coca-Cola HBC Egypt</div><div class="d">—</div><div class="h">program</div></div>
-      <div class="cert"><div class="n">Database Fundamentals</div><div class="i">Oracle</div><div class="d">2026</div><div class="h">course</div></div>
+    <div class="certgrid">
+      <a class="certcard reveal" href="img/cert-01.webp" data-cert="0" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-01.webp" alt="Generative AI Internship — Edrak for AI — May – Jul 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Generative AI Internship</b><i>Edrak for AI</i><i>May – Jul 2026 · 126 hrs</i></span></a>
+      <a class="certcard reveal" href="img/cert-02.webp" data-cert="1" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-02.webp" alt="Machine Learning &amp; AI Training Program — CREATIVA Innovation Hub · ITIDA — 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Machine Learning &amp; AI Training Program</b><i>CREATIVA Innovation Hub · ITIDA</i><i>2026 · 120 hrs</i></span></a>
+      <a class="certcard reveal" href="img/cert-03.webp" data-cert="2" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-03.webp" alt="Huawei Big Data Associate — NTI · Huawei Egyptian Talent Academy — Jul 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Huawei Big Data Associate</b><i>NTI · Huawei Egyptian Talent Academy</i><i>Jul 2026 · 80 hrs · 98%</i></span></a>
+      <a class="certcard reveal" href="img/cert-04.webp" data-cert="3" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-04.webp" alt="HCIA-Big Data V3.5 — Huawei ICT Academy — Jul 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>HCIA-Big Data V3.5</b><i>Huawei ICT Academy</i><i>Jul 2026 · course + exam</i></span></a>
+      <a class="certcard reveal" href="img/cert-05.webp" data-cert="4" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-05.webp" alt="Build with AI: Masr Edition — Google for Developers × ITI — 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Build with AI: Masr Edition</b><i>Google for Developers × ITI</i><i>2026 · attendance</i></span></a>
+      <a class="certcard reveal" href="img/cert-06.webp" data-cert="5" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-06.webp" alt="CCNA: Introduction to Networks — Cisco Networking Academy — May 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>CCNA: Introduction to Networks</b><i>Cisco Networking Academy</i><i>May 2026 · verified</i></span></a>
+      <a class="certcard reveal" href="img/cert-07.webp" data-cert="6" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-07.webp" alt="UX / UI Design — ITI — Information Technology Institute — Jul 2025" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>UX / UI Design</b><i>ITI — Information Technology Institute</i><i>Jul 2025 · 60 hrs</i></span></a>
+      <a class="certcard reveal" href="img/cert-08.webp" data-cert="7" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-08.webp" alt="InnovEgypt Entrepreneurship Program — ITIDA · TIEC · InnovEgypt — 2025" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>InnovEgypt Entrepreneurship Program</b><i>ITIDA · TIEC · InnovEgypt</i><i>2025 · 45 hrs + project</i></span></a>
+      <a class="certcard reveal" href="img/cert-09.webp" data-cert="8" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-09.webp" alt="Intermediate SQL — DataCamp — Apr 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Intermediate SQL</b><i>DataCamp</i><i>Apr 2026 · 4 hrs</i></span></a>
+      <a class="certcard reveal" href="img/cert-10.webp" data-cert="9" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-10.webp" alt="Linux Fundamentals (RH104) — Red Hat Training — Apr 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Linux Fundamentals (RH104)</b><i>Red Hat Training</i><i>Apr 2026 · 16 hrs</i></span></a>
+      <a class="certcard reveal" href="img/cert-11.webp" data-cert="10" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-11.webp" alt="Mobile Application Development — Innovation University — Oct 2025 – Jan 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Mobile Application Development</b><i>Innovation University</i><i>Oct 2025 – Jan 2026 · 30 hrs</i></span></a>
+      <a class="certcard reveal" href="img/cert-12.webp" data-cert="11" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-12.webp" alt="Introduction to Artificial Intelligence — Simplilearn SkillUP — Oct 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Introduction to Artificial Intelligence</b><i>Simplilearn SkillUP</i><i>Oct 2026 · online course</i></span></a>
+      <a class="certcard reveal" href="img/cert-13.webp" data-cert="12" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-13.webp" alt="Introduction to SQL — DataCamp — Feb 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Introduction to SQL</b><i>DataCamp</i><i>Feb 2026 · 2 hrs</i></span></a>
+      <a class="certcard reveal" href="img/cert-14.webp" data-cert="13" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-14.webp" alt="Getting Started with Cisco Packet Tracer — Cisco Networking Academy — Mar 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Getting Started with Cisco Packet Tracer</b><i>Cisco Networking Academy</i><i>Mar 2026 · course</i></span></a>
+      <a class="certcard reveal" href="img/cert-15.webp" data-cert="14" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-15.webp" alt="CCNA: Introduction to Networks — Innovation University — May 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>CCNA: Introduction to Networks</b><i>Innovation University</i><i>May 2026 · course</i></span></a>
+      <a class="certcard reveal" href="img/cert-16.webp" data-cert="15" target="_blank" rel="noopener"><span class="shot"><img src="img/cert-16.webp" alt="Youth Empowered Courses — Coca-Cola HBC Egypt — 2026" loading="lazy" decoding="async" width="900" height="620"></span><span class="meta"><b>Youth Empowered Courses</b><i>Coca-Cola HBC Egypt</i><i>2026 · program</i></span></a>
     </div>
-
+    <p class="cert-note">Also on the CV: Database Fundamentals — Oracle, 2026.</p>
     <div class="recog">
       <div>
         <h3>Recognition</h3>
@@ -716,5 +836,144 @@ footer{padding:34px 0 44px;display:flex;justify-content:space-between;gap:16px;f
   });
 })();
 </script>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-card">
+    <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="sheet-media" id="sheet-media"></div>
+    <div class="sheet-body">
+      <div class="sheet-kicker" id="sheet-kicker"></div>
+      <h3 id="sheet-title"></h3>
+      <p id="sheet-desc"></p>
+      <ul id="sheet-points"></ul>
+      <div class="sheet-chips" id="sheet-chips"></div>
+      <div class="sheet-links" id="sheet-links"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-card">
+    <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lb-img"><img id="lb-img" src="" alt=""></div>
+    <div class="lb-bar">
+      <div class="lb-meta"><b id="lb-title"></b><i id="lb-meta"></i></div>
+      <div class="lb-nav">
+        <button type="button" id="lb-prev" aria-label="Previous certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span class="lb-count" id="lb-count"></span>
+        <button type="button" id="lb-next" aria-label="Next certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>window.__PF__={"projects": [{"id": "crew", "title": "Crew", "year": "2026", "img": "img/p-crew.webp", "w": 830, "h": 520, "alt": "Crew repository page on GitHub: FastAPI backend for creating, hiring and managing AI employees", "tag": null, "desc": "Backend for a platform where a company creates, hires and manages AI employees: a plain-language description becomes a structured spec, hiring starts a LangGraph agent, and every change is logged.", "points": ["Gemini turns a plain-language description into a structured EmployeeSpec, validated with Pydantic.", "Hiring builds and starts a LangGraph agent; the employee moves from pending to hired.", "JWT authentication with bcrypt-hashed passwords, PostgreSQL storage, and an activity log on every create, hire and status change.", "Layered backend: routing, services, CRUD and models kept apart, so the API layer holds no business logic."], "chips": ["Python", "FastAPI", "PostgreSQL", "LangGraph", "Gemini"], "links": [["GitHub", "https://github.com/Rewan-Hany/Crew"]]}, {"id": "proofmesh", "title": "PROOFMESH", "year": "2026", "img": "img/p-proofmesh.webp", "w": 1200, "h": 675, "alt": "PROOFMESH dashboard: claims, evidence, inferred classifications and reasoning runs", "tag": "Live app", "desc": "Claim verification on an OWL ontology: every claim is tied to its evidence, and a reasoner reports whether it is supported, refuted or mixed, with the axiom behind the verdict.", "points": ["An OWL ontology reasoned with HermiT through Owlready2: SupportedClaim, RefutedClaim, MixedEvidenceClaim, UnverifiedClaim.", "Every verdict shows the axiom behind it, not just a label.", "FastAPI and PostgreSQL backend with JWT auth and multi-tenant workspaces.", "The live demo runs on a free tier that sleeps when idle, so the first load can take a minute."], "chips": ["Protégé / OWL", "FastAPI", "PostgreSQL"], "links": [["Live site", "https://proofmesh-e8qr.onrender.com"]]}, {"id": "fillo", "title": "FILLO", "year": "2026", "img": "img/p-fillo.webp", "w": 830, "h": 520, "alt": "FILLO repository page on GitHub: reads a CV, matches it to a form and fills it without submitting", "tag": null, "desc": "Reads a CV with OCR, lets you correct the parse, then fills English and Arabic web forms and never submits them.", "points": ["Text extraction for PDFs, OCR for scans and images.", "MiniLM embeddings and a SciPy assignment step match CV values to form fields; a Mamdani fuzzy system marks each field auto, review or skip.", "Playwright fills the supported fields and stops before the submit button.", "The optional saved profile is encrypted in the browser with AES-GCM."], "chips": ["Python", "OCR", "Playwright", "scikit-fuzzy"], "links": [["GitHub", "https://github.com/Rewan-Hany/Fillo"]]}, {"id": "agentraa", "title": "AGENT-RAA: Shadows of AI", "year": "2026", "img": "img/p-agentraa.webp", "w": 1200, "h": 675, "alt": "AGENT-RAA game screenshot: a lit temple room seen from the high camera", "tag": "Game", "desc": "A 3D puzzle game in Python and Panda3D. A.I.R.I.S., the in-game helper agent, plans its route through the rooms with BFS and A*.", "points": ["Fifteen rooms across three eras, built on light, mirrors, shadows and movable platforms.", "BFS, A*, DFS and Greedy search over the room graph, so the same puzzle can be solved four ways and the cost compared.", "A.I.R.I.S. recomputes after every move; hints and full solutions are spoken in Egyptian Arabic.", "An OWL ontology reasoned with HermiT feeds what the agent knows about the room."], "chips": ["Python", "Panda3D", "BFS", "A*"], "links": [["GitHub", "https://github.com/Rewan-Hany/AGENT-RAA"]]}, {"id": "physio", "title": "Physio Monitor AI", "year": "2026", "img": "img/p-physio.webp", "w": 1200, "h": 675, "alt": "Physio Monitor AI home page: live vitals, camera vision and dataset counters beside a 3D heart and lungs render", "tag": "Live app", "desc": "Front end for a physiotherapy monitoring app: live vitals, camera-based repetition counting and PDF patient reports.", "points": ["Five clinical modules: live monitoring, AI vision and rehabilitation, patient records with PDF reports, a clinical predictor and dataset analytics.", "MediaPipe pose tracking with joint angles, repetition counting and a left/right comparison.", "A rotatable 3D heart in the live monitor, driven by the session's readings.", "Arabic and English, light and dark; deployed on Cloudflare Pages so the project group can open it from a link."], "chips": ["React", "MediaPipe"], "links": [["Live site", "https://physio-monitor-ai.pages.dev"]]}, {"id": "ugentix", "title": "UGENTIX", "year": "2026", "img": "img/p-ugentix.webp", "w": 1200, "h": 909, "alt": "UGENTIX test wizard with the AI mode selected", "tag": "App screenshot", "desc": "A platform where simulated users run a website, hit the rough edges and file the issues. Team of four; I work on the front end: dashboard, test wizard, issues and reports.", "points": ["Four personas — explorer, goal-oriented, frustrated, accessibility — each choosing its next action from a snapshot of the page.", "Every issue carries the page, the observed behaviour, reproduction steps and a screenshot.", "Page-level performance metrics collected while the visitors move, not in a separate load test.", "Retest after a fix and diff the findings. Team of four; I work on the front end."], "chips": ["React", "Vite", "FastAPI", "SQLite"], "links": [["GitHub", "https://github.com/Rewan-Hany/UGENTIX"]]}, {"id": "proofit", "title": "Proofit", "year": "2026", "img": null, "w": null, "h": null, "alt": "", "tag": "", "desc": "An AI hiring and skill-evaluation platform across candidates, companies and task-based challenges. I led the UI/UX end to end in Figma and defined how task scores feed candidate ranking.", "points": ["Candidate, company and challenge flows designed end to end in Figma.", "Defined how task scores feed candidate ranking.", "Android Studio prototypes for the candidate side."], "chips": ["Figma", "Android Studio", "System design", "AI evaluation"], "links": []}, {"id": "roots", "title": "Roots & Routes", "year": "2026", "img": null, "w": null, "h": null, "alt": "", "tag": "", "desc": "An enterprise network across three sites in Cisco Packet Tracer: VLANs, OSPF, HSRP, NAT/PAT, IPSec VPN, QoS and VoIP, with a distributed SQL Server schema and automatic failover across Cairo, Giza and Sinai nodes.", "points": ["Three sites in Cisco Packet Tracer: VLANs, OSPF, HSRP, NAT/PAT, IPSec VPN, QoS and VoIP.", "A distributed SQL Server schema across Cairo, Giza and Sinai nodes, with automatic failover."], "chips": ["Cisco IOS", "Packet Tracer", "OSPF", "SQL Server"], "links": []}, {"id": "memory", "title": "Smart Memory City", "year": "2026", "img": null, "w": null, "h": null, "alt": "", "tag": "", "desc": "A visualiser for OS memory allocation: First Fit, Best Fit and Worst Fit in Python, each strategy written as its own reusable function the interface can call.", "points": ["First Fit, Best Fit and Worst Fit in Python, each strategy its own reusable function.", "A visualiser that shows memory blocks splitting and merging as allocations arrive."], "chips": ["Python", "Algorithms", "Operating systems"], "links": []}], "certs": [{"img": "img/cert-01.webp", "name": "Generative AI Internship", "issuer": "Edrak for AI", "date": "May – Jul 2026", "hours": "126 hrs"}, {"img": "img/cert-02.webp", "name": "Machine Learning & AI Training Program", "issuer": "CREATIVA Innovation Hub · ITIDA", "date": "2026", "hours": "120 hrs"}, {"img": "img/cert-03.webp", "name": "Huawei Big Data Associate", "issuer": "NTI · Huawei Egyptian Talent Academy", "date": "Jul 2026", "hours": "80 hrs · 98%"}, {"img": "img/cert-04.webp", "name": "HCIA-Big Data V3.5", "issuer": "Huawei ICT Academy", "date": "Jul 2026", "hours": "course + exam"}, {"img": "img/cert-05.webp", "name": "Build with AI: Masr Edition", "issuer": "Google for Developers × ITI", "date": "2026", "hours": "attendance"}, {"img": "img/cert-06.webp", "name": "CCNA: Introduction to Networks", "issuer": "Cisco Networking Academy", "date": "May 2026", "hours": "verified"}, {"img": "img/cert-07.webp", "name": "UX / UI Design", "issuer": "ITI — Information Technology Institute", "date": "Jul 2025", "hours": "60 hrs"}, {"img": "img/cert-08.webp", "name": "InnovEgypt Entrepreneurship Program", "issuer": "ITIDA · TIEC · InnovEgypt", "date": "2025", "hours": "45 hrs + project"}, {"img": "img/cert-09.webp", "name": "Intermediate SQL", "issuer": "DataCamp", "date": "Apr 2026", "hours": "4 hrs"}, {"img": "img/cert-10.webp", "name": "Linux Fundamentals (RH104)", "issuer": "Red Hat Training", "date": "Apr 2026", "hours": "16 hrs"}, {"img": "img/cert-11.webp", "name": "Mobile Application Development", "issuer": "Innovation University", "date": "Oct 2025 – Jan 2026", "hours": "30 hrs"}, {"img": "img/cert-12.webp", "name": "Introduction to Artificial Intelligence", "issuer": "Simplilearn SkillUP", "date": "Oct 2026", "hours": "online course"}, {"img": "img/cert-13.webp", "name": "Introduction to SQL", "issuer": "DataCamp", "date": "Feb 2026", "hours": "2 hrs"}, {"img": "img/cert-14.webp", "name": "Getting Started with Cisco Packet Tracer", "issuer": "Cisco Networking Academy", "date": "Mar 2026", "hours": "course"}, {"img": "img/cert-15.webp", "name": "CCNA: Introduction to Networks", "issuer": "Innovation University", "date": "May 2026", "hours": "course"}, {"img": "img/cert-16.webp", "name": "Youth Empowered Courses", "issuer": "Coca-Cola HBC Egypt", "date": "2026", "hours": "program"}], "labels": {"count": "projects"}};</script>
+
+<script>
+(function(){
+  var D=window.__PF__; if(!D) return;
+  var L=document.documentElement.getAttribute('lang')==='ar';
+  var byId={}; D.projects.forEach(function(p){byId[p.id]=p;});
+
+  var fbtns=[].slice.call(document.querySelectorAll('.fbtn'));
+  var cards=[].slice.call(document.querySelectorAll('#work .card'));
+  var status=document.getElementById('filter-status');
+  fbtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-filter'), n=0;
+      fbtns.forEach(function(o){o.setAttribute('aria-pressed', o===b?'true':'false');});
+      cards.forEach(function(c){
+        var show=(f==='all'||c.getAttribute('data-cat')===f);
+        c.hidden=!show;
+        if(show){n++;c.classList.add('in');}
+      });
+      if(status){status.textContent=n+' '+(L?'مشروع':'projects');}
+    });
+  });
+
+  var sheet=document.getElementById('sheet');
+  function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+  function openSheet(id){
+    var p=byId[id]; if(!p||!sheet||!sheet.showModal) return;
+    var media=document.getElementById('sheet-media'); media.innerHTML='';
+    if(p.img){
+      var im=el('img'); im.src=p.img; im.alt=p.alt; im.width=p.w; im.height=p.h; media.appendChild(im);
+      media.style.display='';
+    } else { media.style.display='none'; }
+    document.getElementById('sheet-kicker').textContent=p.tag||'';
+    document.getElementById('sheet-title').textContent=p.title+(p.year?' · '+p.year:'');
+    document.getElementById('sheet-desc').textContent=p.desc;
+    var ul=document.getElementById('sheet-points'); ul.innerHTML='';
+    (p.points||[]).forEach(function(t){ul.appendChild(el('li',null,t));});
+    var ch=document.getElementById('sheet-chips'); ch.innerHTML='';
+    (p.chips||[]).forEach(function(t){ch.appendChild(el('span','chip',t));});
+    var lk=document.getElementById('sheet-links'); lk.innerHTML='';
+    (p.links||[]).forEach(function(l){
+      var a=el('a','btn',l[0]+' ↗'); a.href=l[1]; a.target='_blank'; a.rel='noopener'; lk.appendChild(a);
+    });
+    lk.style.display=(p.links&&p.links.length)?'':'none';
+    sheet.showModal();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-open]'):null;
+    if(!t) return;
+    e.preventDefault(); openSheet(t.getAttribute('data-open'));
+  });
+
+  var lb=document.getElementById('lightbox'), idx=0;
+  var lbImg=document.getElementById('lb-img'), lbTitle=document.getElementById('lb-title'),
+      lbMeta=document.getElementById('lb-meta'), lbCount=document.getElementById('lb-count');
+  function renderLb(){
+    var c=D.certs[idx]; if(!c) return;
+    lbImg.src=c.img; lbImg.alt=c.name+' — '+c.issuer;
+    lbTitle.textContent=c.name; lbMeta.textContent=c.issuer+' · '+c.date+' · '+c.hours;
+    lbCount.textContent=(idx+1)+' / '+D.certs.length;
+  }
+  function openLb(i){ if(!lb||!lb.showModal) return; idx=i; renderLb(); lb.showModal(); }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-cert]'):null;
+    if(!t) return;
+    e.preventDefault(); openLb(parseInt(t.getAttribute('data-cert'),10)||0);
+  });
+  function step(d){ idx=(idx+d+D.certs.length)%D.certs.length; renderLb(); }
+  var prev=document.getElementById('lb-prev'), next=document.getElementById('lb-next');
+  if(prev) prev.addEventListener('click',function(){step(-1);});
+  if(next) next.addEventListener('click',function(){step(1);});
+  document.addEventListener('keydown',function(e){
+    if(!lb||!lb.open) return;
+    if(e.key==='ArrowRight'){step(L?-1:1);}
+    if(e.key==='ArrowLeft'){step(L?1:-1);}
+  });
+
+  [].slice.call(document.querySelectorAll('dialog')).forEach(function(d){
+    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+    [].slice.call(d.querySelectorAll('[data-close]')).forEach(function(b){
+      b.addEventListener('click',function(){ d.close(); });
+    });
+  });
+
+  var rev=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.05});
+    rev.forEach(function(x){io.observe(x);});
+    var links={};
+    [].slice.call(document.querySelectorAll('nav a[href^="#"]')).forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        var a=links[en.target.id]; if(!a||!en.isIntersecting) return;
+        Object.keys(links).forEach(function(k){links[k].removeAttribute('aria-current');});
+        a.setAttribute('aria-current','true');
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    [].slice.call(document.querySelectorAll('main section[id]')).forEach(function(s){io2.observe(s);});
+  } else { rev.forEach(function(x){x.classList.add('in');}); }
+  var hdr=document.querySelector('header');
+  function onScroll(){ if(hdr){ hdr.classList.toggle('scrolled', window.scrollY>8); } }
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+
 </body>
 </html>
