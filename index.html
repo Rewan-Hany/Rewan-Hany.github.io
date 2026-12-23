@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============================================================= -->
+<!--  ✏️  EDIT YOUR DETAILS HERE (and nowhere else is required)     -->
+<!--      Change the values between the quotes " ".                 -->
+<!-- ============================================================= -->
+<script>
+window.ME = {
+  first:    "Rewan",
+  last:     "Hany",
+  role:     "AI & Robotics Student · UI/UX",
+  location: "Zagazig, Egypt",
+  lead:     "I'm an AI and Robotics student at Innovation University, level 3. I like the part where a project has to actually work: a search agent that finds its way, a reasoner that shows why a claim holds, a network that stays up when a link drops. Most of my work starts in Figma and ends in a repo.",
+  github:   "https://github.com/Rewan-Hany",
+  linkedin: "https://www.linkedin.com/in/rewan-hany-b4407b338",
+  email:    "",                                      // your email, shown as a button only if you fill it
+  // the small terminal lines (keep them short)
+  terminal: ["whoami", "cat skills.txt", "ls projects/", "python airis.py"],
+  // your skill chips (add/remove freely)
+  skills: {
+    "languages & data":   ["Python", "C++", "JavaScript", "SQL", "AI / ML", "LLMs", "Big Data"],
+    "systems & networks": ["Cisco IOS", "Packet Tracer", "CCNA", "VLANs", "OSPF", "HSRP", "IPSec VPN", "QoS"],
+    "web, design & tools":["React", "FastAPI", "Figma", "UI/UX", "PostgreSQL", "Git", "Linux CLI"]
+  },
+  // where I work and what I run (newest first)
+  experience: [
+    {
+      role: "UI/UX & Graphic Designer",
+      org:  "Daleel for Empowering & Qualifying People with Disabilities",
+      when: "Sep 2026 – now",
+      blurb: "Interfaces and visual material for a disability-empowerment organisation, including the full design set for the Daleel Career Fair: banners, social posts and on-site signage."
+    },
+    {
+      role: "Technical Vice Chair, Software Department",
+      org:  "IEEE Student Branch, Innovation University",
+      when: "2026 – now",
+      blurb: "Software side of the branch's technical team: workshop content and the technical tracks run with the branch."
+    },
+    {
+      role: "Co-Leader",
+      org:  "Google Developer Groups on Campus, Innovation University",
+      when: "2026 – now",
+      blurb: "Co-running the campus chapter and its sessions for student developers."
+    },
+    {
+      role: "Team Leader, Software Engineering & System Design",
+      org:  "Innovation University academic projects",
+      when: "2025 – 2026",
+      blurb: "Led teams of four to six across 10+ academic and competition projects: scope, delegation, milestones and system design."
+    },
+    {
+      role: "HR member",
+      org:  "Microsoft Student Club (AI track) · Enactus marketing · CyberInno Club",
+      when: "2026 – now",
+      blurb: "Recruitment for three student organisations: screening candidates, running interviews and keeping the evaluation rubrics consistent."
+    }
+  ],
+  awards: "1st place — Poster Design Competition  ·  1st place — Art & Board Design Competition",
+  // what I trained on (from the certificates themselves)
+  credentials: {
+    stats: [
+      { n: "16",   label: "certificates" },
+      { n: "480+", label: "documented hours" },
+      { n: "12+",  label: "issuing organisations" }
+    ],
+    list: [
+      { name: "Generative AI Internship",              meta: "Edrak For AI · 126 hrs · 2026" },
+      { name: "Machine Learning & AI Training Program", meta: "CREATIVA Innovation Hub · ITIDA · 120 hrs" },
+      { name: "Huawei Big Data Associate",             meta: "NTI · Huawei Egyptian Talent Academy · 80 hrs · 98%" },
+      { name: "HCIA-Big Data V3.5",                    meta: "Huawei ICT Academy · course + exam" },
+      { name: "CCNA: Introduction to Networks",        meta: "Cisco Networking Academy · verified · 2026" },
+      { name: "UX / UI Design",                        meta: "ITI · 60 hrs · 2025" },
+      { name: "InnovEgypt Entrepreneurship Program",   meta: "ITIDA · TIEC · 45 hrs + project" },
+      { name: "Intermediate SQL",                      meta: "DataCamp · 2026" },
+      { name: "Linux Fundamentals (RH104)",            meta: "Red Hat Training · 16 hrs · 2026" },
+      { name: "Mobile Application Development",        meta: "Innovation University · 30 hrs" },
+      { name: "Introduction to Artificial Intelligence", meta: "Simplilearn SkillUP · 2026" }
+    ]
+  },
+  // your projects (newest or strongest first)
+  projects: [
+    {
+      name: "AGENT-RAA: Shadows of AI",
+      blurb: "A 3D puzzle game in Python and Panda3D. A.I.R.I.S., the helper agent, plans its route through the rooms with BFS and A*.",
+      tech: ["Python", "Panda3D", "BFS", "A*"]
+    },
+    {
+      name: "PROOFMESH",
+      blurb: "Claim verification on an OWL ontology: every claim is tied to its evidence, and a reasoner says whether it is supported, refuted or mixed, with the axiom behind the verdict.",
+      tech: ["Protégé / OWL", "FastAPI", "PostgreSQL"]
+    },
+    {
+      name: "Proofit",
+      blurb: "An AI hiring and skill-evaluation platform across candidates, companies and task-based challenges. I led the UI/UX end to end in Figma and defined how task scores feed candidate ranking.",
+      tech: ["Figma", "UI/UX", "System design", "AI evaluation"]
+    },
+    {
+      name: "FILLO",
+      blurb: "Reads a CV with OCR, lets you correct the parse, then fills English and Arabic web forms and never submits them.",
+      tech: ["Python", "OCR", "Playwright", "scikit-fuzzy"]
+    },
+    {
+      name: "UGENTIX",
+      blurb: "A platform where simulated users run a website, hit the rough edges and file the issues. Team of four; I work on the front end: dashboard, test wizard, issues and reports.",
+      tech: ["React", "Vite", "FastAPI", "SQLite"]
+    },
+    {
+      name: "Roots & Routes",
+      blurb: "An enterprise network across three sites in Cisco Packet Tracer: VLANs, OSPF, HSRP, NAT/PAT, IPSec VPN, QoS and VoIP, with a distributed SQL Server schema and automatic failover.",
+      tech: ["Cisco IOS", "Packet Tracer", "OSPF", "SQL Server"]
+    },
+    {
+      name: "Smart Memory City",
+      blurb: "A visualiser for OS memory allocation: First Fit, Best Fit and Worst Fit in Python, each strategy written as its own function the UI can call.",
+      tech: ["Python", "Algorithms", "Operating systems"]
+    },
+    {
+      name: "Physio Monitor AI",
+      blurb: "Front end for a physiotherapy monitoring app: live vitals, camera-based rep counting and PDF patient reports.",
+      tech: ["React", "MediaPipe"]
+    }
+  ]
+};
+</script>
+<title>Rewan Hany · AI &amp; Robotics Student</title>
+<meta name="description" content="Rewan Hany, AI and Robotics student at Innovation University, Zagazig, Egypt. Projects in search, ontologies, networks, computer vision and front-end design.">
+<meta name="theme-color" content="#0f0a17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f0a17'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='700' fill='%23a97fe0' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0a17;--panel:#171021;--panel-2:#20172e;--line:#352847;--text:#f4eefb;--muted:#ab9cc0;
+  --accent:#684891;--accent-lit:#a97fe0;--accent-soft:#cdb4f2;--accent-deep:#7a55a8;--ok:#27c93f;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--sans:'Space Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:28px 28px;mask-image:radial-gradient(ellipse at 30% 20%,#000 30%,transparent 75%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,92vw);margin:0 auto;position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--accent-lit);outline-offset:3px;border-radius:6px}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(15,10,23,.74);border-bottom:1px solid rgba(53,40,71,.65)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--mono);font-weight:700;font-size:15px}
+.logo b{color:var(--accent-lit)}
+.logo i{font-style:normal;color:var(--accent-soft)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;min-height:calc(100vh - 64px);padding:40px 0 64px}
+.stage{position:relative;aspect-ratio:660/810;width:100%;max-width:560px;justify-self:center}
+.stage::after{content:"";position:absolute;inset:8% 4% 0;z-index:-1;background:radial-gradient(closest-side,rgba(150,100,225,.17),transparent);filter:blur(10px)}
+#portrait{width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.hint{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;display:flex;gap:8px;align-items:center;transition:opacity .6s}
+.hint::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-lit);box-shadow:0 0 10px var(--accent-lit);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.eyebrow{font-family:var(--mono);font-size:14px;color:var(--accent-lit);margin-bottom:18px}
+.eyebrow span{color:var(--muted)}
+h1{font-size:clamp(44px,6vw,76px);line-height:1.02;letter-spacing:-.03em;font-weight:700}
+h1 .grad{background:linear-gradient(100deg,#fff 8%,#ddc9ff 42%,var(--accent-lit) 72%,#8460c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:22px;font-size:19px;color:#ded3ee;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--panel);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:#5d3f85}
+.btn.primary{background:var(--accent);color:#f7f1ff;border-color:#8a63c0;box-shadow:0 0 0 1px rgba(169,127,224,.18),0 8px 24px -12px rgba(150,100,225,.6)}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-lit)}
+.btn svg{width:18px;height:18px}
+.btn.hide{display:none}
+.term{margin-top:40px;font-family:var(--mono);font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:520px;color:#cbbcdd}
+.term .p{color:var(--accent-lit)}.term .h{color:var(--accent-soft)}
+.term .cur{display:inline-block;width:8px;height:15px;background:var(--accent-lit);vertical-align:-2px;animation:pulse 1s steps(1) infinite}
+section{padding:110px 0;scroll-margin-top:74px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:13px;color:var(--accent-lit);margin-bottom:10px}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.025em;line-height:1.1}
+.sec-head p{color:var(--muted);max-width:420px}
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h4{font-family:var(--mono);font-size:14px;color:var(--accent-lit);font-weight:600;margin-bottom:16px;text-transform:lowercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12.5px;padding:5px 10px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);color:#e9dff8}
+.contact{text-align:center;padding:90px 24px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(140,95,215,.16),transparent 60%),var(--panel)}
+.contact h2{max-width:640px;margin:0 auto}
+.contact p{color:var(--muted);margin:16px auto 32px;max-width:480px}
+.contact .cta{justify-content:center}
+footer{padding:40px 0 56px;color:var(--muted);font-family:var(--mono);font-size:13px;text-align:center}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.work .card{display:flex;flex-direction:column;gap:12px;padding:28px}
+.work h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.work .when{font-family:var(--mono);font-size:12.5px;color:var(--accent-lit);margin-bottom:-6px}
+.work .org{font-size:14.5px;color:#e9dff8}
+.awards{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.awards::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-lit);box-shadow:0 0 10px var(--accent-lit)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+.stat b{display:block;font-size:clamp(30px,3.2vw,40px);line-height:1.05;letter-spacing:-.02em;color:var(--accent-lit);font-weight:700}
+.stat span{display:block;margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.certs{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.cert{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:15px 24px;border-top:1px solid rgba(53,40,71,.8)}
+.cert:first-child{border-top:0}
+.cert h5{font-size:15.5px;font-weight:600;color:var(--text);letter-spacing:-.005em}
+.cert .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:right}
+.work p{color:var(--muted);font-size:15px}
+.work .chips{margin-top:auto;padding-top:6px}
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;gap:28px;min-height:0;padding-top:24px}
+  .stage{max-width:420px;margin-bottom:30px}
+  .stack{grid-template-columns:1fr}
+  .work{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .cert{flex-direction:column;gap:4px}
+  .cert .meta{text-align:left}
+  section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .hint::before,.term .cur{animation:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Home"><b id="logo-name">me</b><i>@</i>dev<span style="color:var(--muted)">:~$</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="stage">
+      <canvas id="portrait" aria-label="Portrait made of code characters that move away from the cursor" role="img"></canvas>
+      <div class="hint" id="hint">move your cursor over the portrait</div>
+    </div>
+
+    <div class="hero-text">
+      <div class="eyebrow">// <span id="role-line">role</span> <span id="loc-line"></span></div>
+      <h1 id="name-h1"><span id="first-name">Rewan</span><br><span class="grad" id="last-name">Hany</span></h1>
+      <p class="lead" id="lead-line">...</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">View work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn" id="gh-btn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+        <a class="btn" id="li-btn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+      </div>
+      <div class="term" aria-hidden="true">
+        <span class="p" id="term-user">me</span><span style="color:var(--muted)">@</span><span class="h">github</span><span style="color:var(--muted)">:~$</span> <span id="typed"></span><span class="cur"></span>
+      </div>
+    </div>
+  </div>
+
+  <section id="work" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="tag">// work</div><h2>Projects</h2></div>
+        <p>Things I built for courses, for a team, and because the problem was interesting.</p>
+      </div>
+      <div class="work" id="work-grid"></div>
+    </div>
+  </section>
+
+  <section id="experience" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="tag">// experience</div><h2>Experience</h2></div>
+        <p>Design work, student branches, and the teams I run.</p>
+      </div>
+      <div class="work" id="exp-grid"></div>
+      <div class="awards reveal" id="awards-line"></div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="tag">// credentials</div><h2>Credentials</h2></div>
+        <p>Training I finished, and who issued it.</p>
+      </div>
+      <div class="stats reveal" id="stats-grid"></div>
+      <div class="certs reveal" id="cert-list"></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="tag">// tools</div><h2>Stack</h2></div>
+        <p>The languages and tools I work with.</p>
+      </div>
+      <div class="stack" id="stack-grid"></div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:40px">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div class="tag">// let's talk</div>
+        <h2>Let us build something useful</h2>
+        <p>See my repositories and follow my work on GitHub.</p>
+        <div class="cta">
+          <a class="btn primary" id="gh-btn2" href="#" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn hide" id="em-btn" href="#">Email me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><span id="foot-user">me</span>@dev:~$ exit &nbsp;·&nbsp; © 2026 <span id="foot-name">Rewan Hany</span></footer>
+
+<script>
+(() => {
+  const ME = window.ME || {};
+  const $ = id => document.getElementById(id);
+  const ghUser = (ME.github || "").replace(/\/+$/,"").split("/").pop() || "";
+  const user = (ghUser && ghUser !== "USERNAME") ? ghUser : (ME.first || "me").toLowerCase();
+
+  // ---- fill text from ME ----
+  $('first-name').textContent = ME.first || "Your";
+  $('last-name').textContent  = ME.last  || "Name";
+  $('role-line').textContent  = (ME.role || "developer").toLowerCase();
+  $('loc-line').textContent   = ME.location ? "· " + ME.location : "";
+  $('lead-line').textContent  = ME.lead || "";
+  $('logo-name').textContent  = user;
+  $('term-user').textContent  = user;
+  $('foot-user').textContent  = user;
+  $('foot-name').textContent  = ((ME.first||"") + " " + (ME.last||"")).trim() || "Me";
+  document.title = (((ME.first||"") + " " + (ME.last||"")).trim() || "Portfolio") + (ME.role ? " · " + ME.role : "");
+  if (ME.github) { $('gh-btn').href = ME.github; $('gh-btn2').href = ME.github; }
+  if (ME.linkedin) { $('li-btn').href = ME.linkedin; } else { $('li-btn').classList.add('hide'); }
+
+  // ---- stack chips ----
+  const sg = $('stack-grid');
+  const sk = ME.skills || {};
+  for (const k of Object.keys(sk)) {
+    const card = document.createElement('div');
+    card.className = 'card reveal';
+    card.innerHTML = '<h4></h4><div class="chips"></div>';
+    card.querySelector('h4').textContent = k;
+    const chips = card.querySelector('.chips');
+    (sk[k] || []).forEach(s => { const sp = document.createElement('span'); sp.className='chip'; sp.textContent=s; chips.appendChild(sp); });
+    sg.appendChild(card);
+  }
+
+  // ---- experience ----
+  const eg = $('exp-grid');
+  (ME.experience || []).forEach(x => {
+    const card = document.createElement('div');
+    card.className = 'card reveal';
+    card.innerHTML = '<div class="when"></div><h3></h3><div class="org"></div><p></p>';
+    card.querySelector('.when').textContent = x.when || '';
+    card.querySelector('h3').textContent = x.role || '';
+    card.querySelector('.org').textContent = x.org || '';
+    card.querySelector('p').textContent = x.blurb || '';
+    eg.appendChild(card);
+  });
+  if (ME.awards) $('awards-line').textContent = ME.awards;
+
+  // ---- credentials ----
+  const cg = $('stats-grid');
+  const cr = (ME.credentials && ME.credentials.stats) || [];
+  cr.forEach(x => {
+    const d = document.createElement('div');
+    d.className = 'stat';
+    d.innerHTML = '<b></b><span></span>';
+    d.querySelector('b').textContent = x.n || '';
+    d.querySelector('span').textContent = x.label || '';
+    cg.appendChild(d);
+  });
+  const cl = $('cert-list');
+  ((ME.credentials && ME.credentials.list) || []).forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'cert';
+    row.innerHTML = '<h5></h5><div class="meta"></div>';
+    row.querySelector('h5').textContent = c.name || '';
+    row.querySelector('.meta').textContent = c.meta || '';
+    cl.appendChild(row);
+  });
+
+  // ---- projects ----
+  const wg = $('work-grid');
+  (ME.projects || []).forEach(pr => {
+    const card = document.createElement('div');
+    card.className = 'card reveal';
+    card.innerHTML = '<h3></h3><p></p><div class="chips"></div>';
+    card.querySelector('h3').textContent = pr.name || '';
+    card.querySelector('p').textContent = pr.blurb || '';
+    const chips = card.querySelector('.chips');
+    (pr.tech || []).forEach(t => { const sp = document.createElement('span'); sp.className='chip'; sp.textContent=t; chips.appendChild(sp); });
+    wg.appendChild(card);
+  });
+
+  // ---- email button (only if ME.email is set) ----
+  if (ME.email) { const em = $('em-btn'); em.href = 'mailto:' + ME.email; em.classList.remove('hide'); }
+
+  // ======================= PORTRAIT ENGINE =======================
+  const canvas = $('portrait'), ctx = canvas.getContext('2d'), hint = $('hint');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (matchMedia('(pointer: coarse)').matches && hint) hint.textContent = 'touch the portrait';
+  const COLORS = [null,'#2b1a45','#3f2760','#4f3175','#684891','#8358b5','#a97fe0','#c9aef2','#f2eaff'];
+  const SCRAMBLE = 'abcdefghijklmnopqrstuvwxyz0123456789{}[]()<>=+-*/;:.,_#$%&|!?';
+  const CHARSET  = '{}[]()<>=+*/;:.,#$%&|01abcdef';
+  let P = [], cols = 0, rows = 0, W = 0, H = 0, cw = 0, chh = 0, font = '';
+  const ptr = { x: -9999, y: -9999, active: false, down: false };
+  let running = true, visible = true, t0 = performance.now();
+
+  // build the character grid from a photo, in the browser
+  function buildFromImage(img){
+    const C = 112, R = 82;                 // grid size
+    const targetRatio = C / (R / 0.6);     // width/height of the rendered grid
+    let sw = img.width, sh = img.height, sx = 0, sy = 0;
+    if (sw / sh > targetRatio) { sw = sh * targetRatio; sx = (img.width - sw) / 2; }
+    else { sh = sw / targetRatio; sy = (img.height - sh) / 2; }
+    const oc = document.createElement('canvas'); oc.width = C; oc.height = R;
+    const octx = oc.getContext('2d', { willReadFrequently: true });
+    octx.drawImage(img, sx, sy, sw, sh, 0, 0, C, R);
+    const d = octx.getImageData(0, 0, C, R).data;
+    const b = new Float32Array(C * R); let mn = 1, mx = 0;
+    for (let i = 0; i < C * R; i++){
+      const v = (0.299*d[i*4] + 0.587*d[i*4+1] + 0.114*d[i*4+2]) / 255;
+      b[i] = v; if (v < mn) mn = v; if (v > mx) mx = v;
+    }
+    const span = Math.max(0.001, mx - mn);
+    const chars = [], levels = [];
+    for (let r = 0; r < R; r++){
+      chars.push([]); levels.push([]);
+      for (let c = 0; c < C; c++){
+        let v = (b[r*C+c] - mn) / span;    // normalize 0..1
+        v = Math.pow(v, 0.85);             // gentle contrast lift
+        let lvl = Math.round(v * 8);
+        if (lvl <= 1) lvl = 0;             // darkest → transparent (blends into the dark page)
+        levels[r].push(lvl);
+        chars[r].push(lvl ? CHARSET[(Math.random()*CHARSET.length)|0] : ' ');
+      }
+    }
+    return { cols: C, rows: R, chars, levels };
+  }
+
+  function layout() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cw = Math.min(W / cols, (H / rows) * 0.6); chh = cw / 0.6;
+    const ox = (W - cw * cols) / 2, oy = (H - chh * rows) / 2;
+    font = `700 ${(chh * 0.92).toFixed(2)}px 'JetBrains Mono', Consolas, monospace`;
+    for (const p of P) { const hx = ox + p.c*cw, hy = oy + p.r*chh + chh*0.8; p.dx = hx-p.hx; p.dy = hy-p.hy; p.hx = hx; p.hy = hy; p.x += p.dx; p.y += p.dy; }
+  }
+
+  function init(data) {
+    cols = data.cols; rows = data.rows;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const lvl = +data.levels[r][c]; if (!lvl) continue;
+      P.push({ c, r, lvl, ch: data.chars[r][c], base: data.chars[r][c], hx:0, hy:0, x:0, y:0, vx:0, vy:0, glow:0, tick:0 });
+    }
+    P.sort((a, b) => a.lvl - b.lvl);
+    layout();
+    for (const p of P) {
+      if (reduce) { p.x = p.hx; p.y = p.hy; continue; }
+      const a = Math.random()*Math.PI*2, d = 200 + Math.random()*500;
+      p.x = W/2 + Math.cos(a)*d; p.y = H/2 + Math.sin(a)*d;
+      p.delay = (p.r/rows)*900 + Math.random()*500;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function frame(now) {
+    if (!running) return;
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    const t = now - t0, Rr = Math.max(56, W*0.12), R2 = Rr*Rr;
+    const force = ptr.down ? 2.4 : 1.4;
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = font; ctx.textBaseline = 'alphabetic';
+    let lastColor = '';
+    const wave = ((t/3800) % 1.4 - 0.2) * (W + H);
+    for (const p of P) {
+      if (p.delay !== undefined) {
+        if (t < p.delay) continue;
+        if (t < p.delay + 60) { p.vx = 0; p.vy = 0; }
+        if (t > p.delay + 2200) p.delay = undefined;
+      }
+      const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx*dx + dy*dy;
+      if (ptr.active && d2 < R2) {
+        const d = Math.sqrt(d2) || 1, f = (1 - d/Rr)**2 * force * 6;
+        p.vx += (dx/d)*f; p.vy += (dy/d)*f;
+        p.glow = Math.min(1, p.glow + 0.35);
+        if (++p.tick % 4 === 0) p.ch = p.lvl > 3 ? SCRAMBLE[(Math.random()*SCRAMBLE.length)|0] : p.base;
+      } else {
+        p.glow *= 0.94;
+        if (p.ch !== p.base && p.glow < 0.15) p.ch = p.base;
+      }
+      p.vx += (p.hx - p.x)*0.055; p.vy += (p.hy - p.y)*0.055;
+      p.vx *= 0.84; p.vy *= 0.84;
+      p.x += p.vx; p.y += p.vy;
+      let lvl = p.lvl;
+      if (!reduce) { const w = Math.abs(p.hx + p.hy - wave); if (w < 26) lvl = Math.min(8, lvl + (w < 12 ? 3 : 1)); }
+      if (p.glow > 0.08) lvl = Math.min(8, lvl + Math.ceil(p.glow*4));
+      const col = COLORS[lvl];
+      if (col !== lastColor) { ctx.fillStyle = col; lastColor = col; }
+      ctx.fillText(p.ch, p.x, p.y);
+    }
+  }
+
+  function setPtr(e) {
+    const r = canvas.getBoundingClientRect();
+    ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.active = true;
+    if (hint) hint.style.opacity = 0;
+  }
+  canvas.addEventListener('pointermove', setPtr);
+  canvas.addEventListener('pointerdown', e => { ptr.down = true; setPtr(e); });
+  addEventListener('pointerup', () => { ptr.down = false; });
+  canvas.addEventListener('pointerleave', () => { ptr.active = false; ptr.down = false; ptr.x = ptr.y = -9999; });
+  addEventListener('resize', () => cols && layout());
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+
+  // load the photo, then build + start
+  const img = new Image();
+  img.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    try { init(buildFromImage(img)); }
+    catch (err) { if (hint) hint.textContent = 'open this page from its web address to see the portrait'; }
+  });
+  img.onerror = () => { if (hint) hint.textContent = 'add your photo as assets/photo.jpg'; };
+  img.src = 'assets/photo.jpg?v=' + Date.now();
+
+  // terminal typing
+  const lines = (ME.terminal && ME.terminal.length) ? ME.terminal : ['whoami'];
+  const el = $('typed');
+  if (reduce) { el.textContent = lines[0]; } else {
+    let li = 0, ci = 0, del = false;
+    (function type() {
+      const s = lines[li];
+      if (!del) { el.textContent = s.slice(0, ++ci); if (ci === s.length) { del = true; return setTimeout(type, 1600); } }
+      else { el.textContent = s.slice(0, --ci); if (ci === 0) { del = false; li = (li + 1) % lines.length; } }
+      setTimeout(type, del ? 35 : 85);
+    })();
+  }
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+})();
+</script>
+</body>
+</html>
