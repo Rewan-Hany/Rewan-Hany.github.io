@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>روان هاني · Rewan Hany — ذكاء اصطناعي وروبوتات · برمجيات · UI/UX</title>
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="ar" href="ar.html">
+<meta name="description" content="روان هاني — طالبة ذكاء اصطناعي وروبوتات بجامعة الابتكار، الزقازيق، مصر. الذكاء الاصطناعي وتعلم الآلة، تطوير البرمجيات، الشبكات، وتصميم UI/UX.">
+<meta name="theme-color" content="#ffffff">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="dark"||(!s&&window.matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='0.5' y='0.5' width='31' height='31' fill='none' stroke='%23101114'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' fill='%23101114' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;
+  --paper-2:#f7f7f4;
+  --ink:#101114;
+  --ink-2:#34373d;
+  --muted:#6b7077;
+  --line:#e3e3dd;
+  --line-2:#eeeee9;
+  --accent:#1d3f6e;
+  --accent-2:#2c5c9b;
+  --tint:#eef2f8;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --tight:'Inter Tight','Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --max:1120px;
+  --card:#ffffff;
+  --header:rgba(255,255,255,.92);
+  --on-ink:#ffffff;
+  --on-accent:#ffffff;
+  --ink-hover:#000000;
+  --line-hover:#c9c9c1;
+  --img-line:rgba(16,17,20,.07);
+}
+
+html{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark;  --paper:#0e1116;
+  --paper-2:#151a22;
+  --card:#131820;
+  --header:rgba(14,17,22,.90);
+  --ink:#eef1f6;
+  --ink-2:#c6cdd9;
+  --muted:#8f9aa9;
+  --line:#26303c;
+  --line-2:#1d242e;
+  --accent:#8fb4e6;
+  --accent-2:#b0cdf5;
+  --tint:#17202e;
+  --on-ink:#0e1116;
+  --on-accent:#0e1116;
+  --ink-hover:#ffffff;
+  --line-hover:#3b4757;
+  --img-line:rgba(255,255,255,.10);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  --paper:#0e1116;
+  --paper-2:#151a22;
+  --card:#131820;
+  --header:rgba(14,17,22,.90);
+  --ink:#eef1f6;
+  --ink-2:#c6cdd9;
+  --muted:#8f9aa9;
+  --line:#26303c;
+  --line-2:#1d242e;
+  --accent:#8fb4e6;
+  --accent-2:#b0cdf5;
+  --tint:#17202e;
+  --on-ink:#0e1116;
+  --on-accent:#0e1116;
+  --ink-hover:#ffffff;
+  --line-hover:#3b4757;
+  --img-line:rgba(255,255,255,.10);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(var(--max),90vw);margin:0 auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:99;background:var(--ink);color:var(--on-ink);padding:10px 16px;border-radius:4px}
+
+/* ---------- top bar ---------- */
+header{position:sticky;top:0;z-index:40;background:var(--header);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:24px}
+.brand{font-family:var(--tight);font-weight:600;font-size:17px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.brand i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{font-size:14.5px;color:var(--ink-2);padding-bottom:2px;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--accent);border:1px solid var(--line);padding:8px 14px;border-radius:4px;transition:border-color .18s,background .18s}
+.nav-cta:hover{border-color:var(--accent);background:var(--tint)}
+@media(max-width:860px){nav ul{display:none}.brand i{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 68px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);display:block}
+h1{font-family:var(--tight);font-weight:600;font-size:clamp(46px,6.6vw,78px);line-height:.98;letter-spacing:-.035em}
+.role{font-family:var(--tight);font-size:clamp(17px,1.6vw,20px);font-weight:500;color:var(--ink-2);margin-top:16px;letter-spacing:-.01em}
+.lead{margin-top:20px;font-size:17px;color:var(--ink-2);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:4px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .16s,border-color .16s,background .16s,color .16s}
+.btn:hover{transform:translateY(-1px);border-color:var(--line-hover)}
+.btn.primary{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.btn.primary:hover{background:var(--ink-hover);border-color:var(--ink-hover)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.accent:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn svg{width:16px;height:16px;flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.facts span{position:relative;padding-left:14px}
+.facts span::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;background:var(--accent);border-radius:50%}
+.facts b{font-weight:500;color:var(--ink)}
+
+.portrait{position:relative}
+.portrait .frame{position:relative;border:1px solid var(--line);background:var(--paper-2);padding:10px}
+.portrait .frame::after{content:"";position:absolute;inset:10px;border:1px solid var(--img-line);pointer-events:none}
+.portrait img{width:100%;height:auto;display:block}
+.portrait figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .portrait{order:-1;max-width:100%}
+  .hero{padding:44px 0 52px}
+}
+
+/* ---------- sections ---------- */
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:44px;align-items:baseline}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec-num b{color:var(--accent);font-weight:500}
+h2{font-family:var(--tight);font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.028em;line-height:1.08}
+.sec-sub{color:var(--muted);font-size:15px;margin-top:10px;max-width:60ch}
+@media(max-width:760px){.sec-head{grid-template-columns:1fr;gap:10px;margin-bottom:32px}}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1.25fr .75fr;gap:56px}
+.about p{color:var(--ink-2);font-size:17px}
+.about p+p{margin-top:16px}
+.kv{border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line-2);font-size:14.5px}
+.kv dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{color:var(--ink-2)}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:32px}}
+
+/* ---------- experience ---------- */
+.xp{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.xp-item{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:26px 0;border-bottom:1px solid var(--line-2)}
+.xp-when{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:5px}
+.xp-role{font-family:var(--tight);font-weight:600;font-size:19px;letter-spacing:-.015em}
+.xp-org{font-size:15px;color:var(--accent);margin-top:3px}
+.xp ul{margin-top:12px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.xp li{position:relative;padding-left:18px;font-size:15.5px;color:var(--ink-2)}
+.xp li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:1px;background:var(--muted)}
+@media(max-width:760px){.xp-item{grid-template-columns:1fr;gap:8px}}
+
+.lead-list{margin-top:38px;border:1px solid var(--line);background:var(--paper-2);padding:26px 28px}
+.lead-list h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:16px}
+.lead-list ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.lead-list li{font-size:15px;color:var(--ink-2);display:flex;gap:10px}
+.lead-list li span{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.lead-note{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+@media(max-width:760px){.lead-list ul{grid-template-columns:1fr}}
+
+/* ---------- projects ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{border:1px solid var(--line);background:var(--card);padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px;transition:border-color .18s,transform .18s}
+.card:hover{border-color:var(--line-hover);transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.card h3{font-family:var(--tight);font-weight:600;font-size:19px;letter-spacing:-.015em;line-height:1.25}
+.card .yr{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.card p{font-size:15px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:3px 9px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);border-radius:3px}
+.card .repo{font-family:var(--mono);font-size:12px;color:var(--accent);display:inline-flex;align-items:center;gap:6px;margin-top:2px}
+.card .repo:hover{color:var(--accent-2);text-decoration:underline}
+.also{margin-top:24px;padding:20px 24px;border-left:2px solid var(--accent);background:var(--paper-2);font-size:15px;color:var(--ink-2)}
+.also b{font-weight:600;color:var(--ink)}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+
+/* ---------- education / training ---------- */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.edu h3{font-family:var(--tight);font-size:20px;font-weight:600;letter-spacing:-.015em}
+.edu .sub{color:var(--accent);font-size:15px;margin-top:4px}
+.edu .when{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:6px}
+.course{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.training{list-style:none;border-top:1px solid var(--line)}
+.training li{padding:13px 0;border-bottom:1px solid var(--line-2);font-size:15px;color:var(--ink-2)}
+.training b{font-weight:600;color:var(--ink)}
+@media(max-width:820px){.edu{grid-template-columns:1fr;gap:32px}}
+
+/* ---------- credentials ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:34px}
+.stat{background:var(--card);padding:24px 26px}
+.stat b{display:block;font-family:var(--tight);font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.stat span{display:block;margin-top:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.certs{border:1px solid var(--line)}
+.cert{display:grid;grid-template-columns:1.5fr 1.05fr 148px 108px;gap:16px;padding:13px 22px;border-top:1px solid var(--line-2);font-size:14.8px;align-items:baseline}
+.cert:first-child{border-top:0}
+.cert.head{background:var(--paper-2);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 22px}
+.cert .n{font-weight:500;color:var(--ink)}
+.cert .i{color:var(--ink-2)}
+.cert .d,.cert .h{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cert .h{text-align:right;color:var(--accent)}
+.recog{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.recog h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:14px}
+.recog ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.recog li{font-size:15px;color:var(--ink-2);position:relative;padding-left:18px}
+.recog li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--muted)}
+@media(max-width:820px){
+  .stats{grid-template-columns:1fr}
+  .cert{grid-template-columns:1fr;gap:2px;padding:14px 18px}
+  .cert.head{display:none}
+  .cert .h{text-align:left}
+  .recog{grid-template-columns:1fr}
+}
+
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill{background:var(--card);padding:22px 24px}
+.skill h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:14px}
+.skill .chips{padding-top:0}
+@media(max-width:760px){.skills{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{padding:88px 0}
+.contact-box{border:1px solid var(--line);background:var(--paper-2);padding:56px 56px 52px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.contact-box h2{margin-bottom:14px}
+.contact-box p{color:var(--ink-2);max-width:44ch}
+.links{list-style:none;display:flex;flex-direction:column;gap:0}
+.links li{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.links li:last-child{border-bottom:1px solid var(--line)}
+.links .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.links a{font-size:15px;color:var(--ink);word-break:break-word}
+.links a:hover{color:var(--accent)}
+@media(max-width:860px){.contact-box{grid-template-columns:1fr;padding:34px 24px}}
+
+footer{padding:34px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card:hover,.btn:hover{transform:none}
+}
+@media print{
+  header,footer,.cta,.nav-cta{display:none}
+  body{font-size:11pt}
+  section{padding:18px 0;break-inside:avoid}
+  .hero{padding:0 0 14px}
+  a{color:#000}
+}
+
+/* ---------- theme + language switches ---------- */
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.nav-cta svg{width:15px;height:15px;flex:none}
+.switch{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:36px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink-2);font-family:var(--mono);font-size:12px;line-height:1;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.switch:hover{border-color:var(--accent);color:var(--accent)}
+.switch svg{width:15px;height:15px;flex:none}
+.switch .sun{display:none}
+[data-theme="dark"] .switch .sun{display:block}
+[data-theme="dark"] .switch .moon{display:none}
+.lang{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0}
+@media(max-width:640px){
+  .bar{gap:10px;height:60px}
+  .nav-cta span{display:none}
+  .nav-cta{padding:0 10px;height:36px}
+  .lang{font-size:12px;padding:0 8px}
+}
+
+/* ---------- right-to-left ---------- */
+[dir="rtl"] .facts span{padding-left:0;padding-right:14px}
+[dir="rtl"] .facts span::before{left:auto;right:0}
+[dir="rtl"] .xp li{padding-left:0;padding-right:18px}
+[dir="rtl"] .xp li::before{left:auto;right:0}
+[dir="rtl"] .recog li{padding-left:0;padding-right:18px}
+[dir="rtl"] .recog li::before{left:auto;right:0}
+[dir="rtl"] .also{border-left:0;border-right:2px solid var(--accent)}
+[dir="rtl"] .cert .h{text-align:left}
+[dir="rtl"] .skip{left:auto;right:-9999px}
+[dir="rtl"] .skip:focus{right:16px;left:auto}
+[dir="rtl"] .portrait .frame::after{inset:10px}
+@media(max-width:820px){[dir="rtl"] .cert .h{text-align:right}}
+
+:root{--sans:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;--tight:'IBM Plex Sans Arabic','Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono','IBM Plex Sans Arabic',ui-monospace,monospace}
+body{font-size:16.5px;line-height:1.8}
+h1{line-height:1.15;letter-spacing:0;font-size:clamp(42px,6.2vw,72px)}
+h2{letter-spacing:0;line-height:1.25}
+.role,.lead,.about p,.card p,.xp li,.training li,.recog li,.lead-list li,.also,.cert,.links a{line-height:1.75}
+.lead{max-width:46ch}
+.eyebrow,.sec-num,.kv dt,.lead-list h3,.stat span,.cert.head,.skill h4,.recog h3,.links .k,.portrait figcaption,.brand i{letter-spacing:0}
+.cert{font-size:14.2px}
+.chip{font-family:var(--mono);letter-spacing:0;direction:ltr}
+.stat b,.cert .h,.links a[href^="tel:"]{direction:ltr}
+.also,.lead-note{line-height:1.8}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">روان هاني <i>الذكاء الاصطناعي والروبوتات</i></a>
+    <nav aria-label="الأقسام">
+      <ul>
+        <li><a href="#about">نبذة</a></li>
+        <li><a href="#experience">الخبرات</a></li>
+        <li><a href="#work">المشاريع</a></li>
+        <li><a href="#credentials">الشهادات</a></li>
+        <li><a href="#skills">المهارات</a></li>
+        <li><a href="#contact">التواصل</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <a class="nav-cta" href="cv.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        <span>تحميل الـ CV</span>
+      </a>
+      <button class="switch" id="theme-btn" type="button" aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <a class="switch lang" href="index.html" lang="en" hreflang="en" title="English" aria-label="English">English</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">الذكاء الاصطناعي والروبوتات</div>
+      <h1>روان<br>هاني</h1>
+      <p class="role">الذكاء الاصطناعي وتعلّم الآلة · تطوير البرمجيات · UI/UX والتصميم الجرافيكي</p>
+      <p class="lead">طالبة في المستوى الثالث في قسم الذكاء الاصطناعي والروبوتات بجامعة الابتكار. أبني مشاريع تعلّم الآلة والبرمجيات، وأصمّم الواجهات الخاصة بها، وأقود الفرق التي تنفّذها.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">استعراض المشاريع
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn accent" href="cv.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>تحميل الـ CV</a>
+        <a class="btn" href="https://github.com/Rewan-Hany" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/rewan-hany-b4407b338" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+      </div>
+      <div class="facts">
+        <span><b>الزقازيق</b>، مصر</span>
+        <span>جامعة الابتكار · المستوى الثالث</span>
+        <span>المعدل التراكمي <b>3.54</b> / 4.0</span>
+        <span>العربية · الإنجليزية</span>
+      </div>
+    </div>
+
+    <figure class="portrait">
+      <div class="frame"><img src="photo.jpg" alt="روان هاني" width="1098" height="1433"></div>
+      <figcaption><span>روان هاني</span><span>2026</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- ===================== 01 ABOUT ===================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num"><b>01</b> — نبذة</div>
+      <div>
+        <h2>نبذة عني</h2>
+        <p class="sec-sub">خلفية متعددة التخصصات بين الذكاء الاصطناعي وتعلّم الآلة، والبرمجيات، والشبكات، والأنظمة الموزّعة، والبيانات الضخمة، والتصميم.</p>
+      </div>
+    </div>
+    <div class="about">
+      <div>
+        <p>طالبة في المستوى الثالث في كلية الحاسبات وتكنولوجيا المعلومات بجامعة الابتكار، لديّ تدريب عملي في الذكاء الاصطناعي التوليدي، وتعلّم الآلة، والنماذج اللغوية الكبيرة، والبيانات الضخمة، وتقنيات البرمجيات.</p>
+        <p>شاركت في أكثر من عشرة مشاريع أكاديمية ومشاريع مسابقات، وقُدت فرقًا متعددة التخصصات من أربعة إلى ستة أعضاء في تحديد النطاق وتوزيع المهام وتصميم الأنظمة. وإلى جانب العمل التقني، أصمّم الواجهات والمواد البصرية، وأدعم التوظيف وتنظيم الفعاليات للكيانات الطلابية.</p>
+      </div>
+      <dl class="kv">
+        <div><dt>المجال</dt><dd>الذكاء الاصطناعي وتعلّم الآلة · النماذج اللغوية الكبيرة · البيانات الضخمة · الشبكات · UI/UX</dd></div>
+        <div><dt>الدرجة العلمية</dt><dd>بكالوريوس الحاسبات وتكنولوجيا المعلومات، 2024 – 2028 (متوقّع)</dd></div>
+        <div><dt>المستوى</dt><dd>الثالث · معدل الفصل 3.39 · المعدل التراكمي 3.54</dd></div>
+        <div><dt>اللغات</dt><dd>العربية (اللغة الأم) · الإنجليزية (جيد جدًا)</dd></div>
+        <div><dt>الإقامة</dt><dd>الزقازيق، مصر</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 EXPERIENCE ===================== -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num"><b>02</b> — الخبرات</div>
+      <div>
+        <h2>الخبرات</h2>
+        <p class="sec-sub">عمل التصميم، والتوظيف، والفرق التي أقودها.</p>
+      </div>
+    </div>
+    <div class="xp">
+      <div class="xp-item">
+        <div class="xp-when">سبتمبر 2026 — الآن</div>
+        <div>
+          <div class="xp-role">مصمّمة UI/UX ومصمّمة جرافيك</div>
+          <div class="xp-org">دليل لتمكين وتأهيل ذوي الإعاقة</div>
+          <ul>
+            <li>تصميم واجهات المستخدم والتجارب البصرية مع التركيز على سهولة الاستخدام والتصميم المتمحور حول المستخدم.</li>
+            <li>إنتاج مواد بصرية للمنصّات الرقمية والمطبوعة.</li>
+            <li>قادت تصميم معرض دليل للتوظيف: بانرات الفعالية، وتصميمات السوشيال ميديا، ولافتات الموقع.</li>
+            <li>دعمت تشغيل الفعالية في الموقع ومساعدة الحاضرين كمتطوّعة.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="xp-item">
+        <div class="xp-when">2026 — الآن</div>
+        <div>
+          <div class="xp-role">عضو فريق الموارد البشرية، فريق التسويق</div>
+          <div class="xp-org">Enactus، جامعة الابتكار</div>
+          <ul>
+            <li>دعمت الموارد البشرية والتوظيف لفرع يتجاوز 30 عضوًا.</li>
+            <li>فرزت وقيّمت أكثر من 50 متقدّمًا لعدة فرق مشاريع.</li>
+            <li>وحّدت معايير التقييم لضمان اتساق جولات التوظيف.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="xp-item">
+        <div class="xp-when">2025 — 2026</div>
+        <div>
+          <div class="xp-role">قائدة فريق، هندسة البرمجيات وتصميم الأنظمة</div>
+          <div class="xp-org">مشاريع أكاديمية، جامعة الابتكار</div>
+          <ul>
+            <li>قُدت فرقًا متعددة التخصصات من 4 إلى 6 أعضاء في أكثر من 10 مشاريع أكاديمية ومشاريع مسابقات.</li>
+            <li>حدّدت نطاق المشاريع، ووزّعت المهام، وأدرت المراحل، وأرشدت الفريق في تصميم الأنظمة.</li>
+            <li>حققنا مراكز متقدّمة في مسابقات على مستوى الجامعة.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="xp-item">
+        <div class="xp-when">2025 — 2026</div>
+        <div>
+          <div class="xp-role">منسّقة فعاليات</div>
+          <div class="xp-org">جامعة الابتكار</div>
+          <ul>
+            <li>خططت ودعمت تنفيذ أكثر من 7 فعاليات جامعية، بتنسيق اللوجستيات والقاعات وفرق المتطوّعين.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lead-list">
+      <h3>القيادة والأنشطة الطلابية</h3>
+      <ul>
+        <li><span>2026 —</span>نائبة رئيس تقني، قسم البرمجيات · فرع طلاب IEEE، جامعة الابتكار</li>
+        <li><span>2026 —</span>قائدة مشاركة · Google Developer Groups on Campus (GDGOC)، جامعة الابتكار</li>
+        <li><span>2026 —</span>عضو موارد بشرية، مسار الذكاء الاصطناعي · نادي مايكروسوفت الطلابي، جامعة الابتكار</li>
+        <li><span>2026 —</span>عضو موارد بشرية، فريق التسويق · Enactus، جامعة الابتكار</li>
+        <li><span>2026 —</span>عضو موارد بشرية · CyberInno Club، جامعة الابتكار</li>
+        <li><span>2025 — 2026</span>نظّمت معسكر IEEE للأنظمة المدمجة وأكثر من 7 فعاليات جامعية</li>
+      </ul>
+      <p class="lead-note">حضرت أكثر من 7 فعاليات جامعية وتقنية، منها فعاليتان لشركة Huawei استضافتهما جامعة الابتكار.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 WORK ===================== -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num"><b>03</b> — الأعمال</div>
+      <div>
+        <h2>المشاريع</h2>
+        <p class="sec-sub">مشاريع لكورسات، ولفرق عمل، ولأن المشكلة نفسها كانت مثيرة للاهتمام.</p>
+      </div>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-top"><h3>AGENT-RAA: Shadows of AI</h3><span class="yr">2026</span></div>
+        <p>لعبة ألغاز ثلاثية الأبعاد بـ Python وPanda3D. الوكيل المساعد داخل اللعبة A.I.R.I.S. يخطط مساره بين الغرف باستخدام BFS وA*.</p>
+        <a class="repo" href="https://github.com/Rewan-Hany/AGENT-RAA" target="_blank" rel="noopener">github.com/Rewan-Hany/AGENT-RAA ↗</a>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Panda3D</span><span class="chip">BFS</span><span class="chip">A*</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>Crew</h3><span class="yr">2026</span></div>
+        <p>الـ backend لمنصّة تتيح للشركة إنشاء موظفين من الذكاء الاصطناعي وتعيينهم وإدارتهم: الوصف باللغة العادية يتحوّل إلى مواصفات منظّمة، والتعيين يشغّل وكيل LangGraph، وكل تغيير يُسجَّل.</p>
+        <a class="repo" href="https://github.com/Rewan-Hany/Crew" target="_blank" rel="noopener">github.com/Rewan-Hany/Crew ↗</a>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">LangGraph</span><span class="chip">Gemini</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>Proofit</h3><span class="yr">2026</span></div>
+        <p>منصّة توظيف وتقييم مهارات بالذكاء الاصطناعي تربط المتقدّمين والشركات وتحديات قائمة على المهام. قدت الـ UI/UX من البداية للنهاية في Figma وحدّدت كيف تُغذّي درجات المهام ترتيب المتقدّمين.</p>
+        <div class="chips"><span class="chip">Figma</span><span class="chip">Android Studio</span><span class="chip">System design</span><span class="chip">AI evaluation</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>PROOFMESH</h3><span class="yr">2026</span></div>
+        <p>التحقّق من الادعاءات على أنطولوجيا OWL: كل ادعاء مرتبط بدليله، ومحرّك الاستدلال يحدّد إن كان مدعومًا أو مدحوضًا أو مختلطًا، مع البديهية التي بُني عليها الحكم.</p>
+        <div class="chips"><span class="chip">Protégé / OWL</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>FILLO</h3><span class="yr">2026</span></div>
+        <p>يقرأ الـ CV بتقنية OCR، ويتيح تصحيح الاستخراج، ثم يملأ النماذج الإنجليزية والعربية على الويب دون إرسالها أبدًا.</p>
+        <a class="repo" href="https://github.com/Rewan-Hany/Fillo" target="_blank" rel="noopener">github.com/Rewan-Hany/Fillo ↗</a>
+        <div class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">Playwright</span><span class="chip">scikit-fuzzy</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>UGENTIX</h3><span class="yr">2026</span></div>
+        <p>منصّة يشغّل فيها مستخدمون محاكىون موقعًا ويصطدمون بمشكلاته ويسجّلونها. فريق من أربعة؛ أعمل على الواجهة: لوحة التحكم، ومعالج الاختبار، والمشكلات، والتقارير.</p>
+        <a class="repo" href="https://github.com/Rewan-Hany/UGENTIX" target="_blank" rel="noopener">github.com/Rewan-Hany/UGENTIX ↗</a>
+        <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">FastAPI</span><span class="chip">SQLite</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>Roots &amp; Routes</h3><span class="yr">2026</span></div>
+        <p>شبكة مؤسسية على ثلاثة مواقع في Cisco Packet Tracer: VLANs وOSPF وHSRP وNAT/PAT وIPSec VPN وQoS وVoIP، مع مخطط SQL Server موزّع وتحويل تلقائي عند الفشل بين عُقد القاهرة والجيزة وسيناء.</p>
+        <div class="chips"><span class="chip">Cisco IOS</span><span class="chip">Packet Tracer</span><span class="chip">OSPF</span><span class="chip">SQL Server</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>Smart Memory City</h3><span class="yr">2026</span></div>
+        <p>أداة تصوير لتخصيص الذاكرة في أنظمة التشغيل: First Fit وBest Fit وWorst Fit بـ Python، وكل استراتيجية مكتوبة كدالة مستقلة قابلة لإعادة الاستخدام تستدعيها الواجهة.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Algorithms</span><span class="chip">Operating systems</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>Physio Monitor AI</h3><span class="yr">2026</span></div>
+        <p>واجهة تطبيق لمتابعة العلاج الطبيعي: مؤشرات حيوية مباشرة، وعدّ التكرارات عبر الكاميرا، وتقارير PDF للمرضى.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">MediaPipe</span></div>
+      </article>
+
+    </div>
+
+    <div class="also">
+      <b>أيضًا:</b> Smart Attendance System · معالجة الصور بـ MATLAB · محاكاة 8-bit ALU · ثلاثة تطبيقات أندرويد · 4–5 نماذج UI/UX في Figma · مولّد LFSR · محاكاة معمارية المعالج.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 EDUCATION ===================== -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num"><b>04</b> — التعليم</div>
+      <div>
+        <h2>التعليم والتدريب</h2>
+        <p class="sec-sub">الدرجة العلمية، والمقررات، والبرامج التقنية وراءها.</p>
+      </div>
+    </div>
+    <div class="edu">
+      <div>
+        <h3>بكالوريوس — كلية الحاسبات وتكنولوجيا المعلومات</h3>
+        <div class="sub">جامعة الابتكار · الذكاء الاصطناعي والروبوتات</div>
+        <div class="when">مدينة العاشر من رمضان، مصر · سبتمبر 2024 – يونيو 2028 (متوقّع)</div>
+        <div class="when">المستوى الثالث · معدل الفصل 3.39 · المعدل التراكمي 3.54</div>
+        <div class="course">
+          <span class="chip">Artificial Intelligence</span><span class="chip">Machine Learning</span><span class="chip">Computer Networks</span><span class="chip">Operating Systems</span><span class="chip">Database Management</span><span class="chip">Computer Graphics</span><span class="chip">Algorithms</span><span class="chip">Android Development</span>
+        </div>
+      </div>
+      <div>
+        <h3>التدريب التقني</h3>
+        <ul class="training">
+          <li><b>النماذج اللغوية الكبيرة</b> — Tips Hindawi، 2026 · أربعة مشاريع تطبيقية مصغّرة ومشروع نهائي متكامل.</li>
+          <li><b>تعلّم الآلة</b> — CREATIVA Innovation Hub، 2026 · أربعة مشاريع تعلّم آلة.</li>
+          <li><b>البيانات الضخمة</b> — Huawei وNTI، 2026 · أربعة مشاريع تطبيقية في البيانات الضخمة.</li>
+          <li><b>الأنظمة المدمجة</b> — جامعة الابتكار، مستمر.</li>
+          <li><b>التمويل لريادة الأعمال</b> — جامعة الابتكار، مستمر.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 CREDENTIALS ===================== -->
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num"><b>05</b> — الشهادات</div>
+      <div>
+        <h2>الشهادات</h2>
+        <p class="sec-sub">كل شهادة، مع الجهة المانحة والتاريخ وعدد الساعات.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>16</b><span>شهادة</span></div>
+      <div class="stat"><b dir="ltr">480+</b><span>ساعة موثّقة</span></div>
+      <div class="stat"><b dir="ltr">12+</b><span>جهة مانحة</span></div>
+    </div>
+
+    <div class="certs">
+      <div class="cert head"><div>الشهادة</div><div>الجهة المانحة</div><div>التاريخ</div><div>الساعات</div></div>
+      <div class="cert"><div class="n">تدريب الذكاء الاصطناعي التوليدي</div><div class="i">Edrak for AI</div><div class="d">مايو – يوليو 2026</div><div class="h">126</div></div>
+      <div class="cert"><div class="n">برنامج تدريب تعلّم الآلة والذكاء الاصطناعي</div><div class="i">CREATIVA Innovation Hub · ITIDA</div><div class="d">2026</div><div class="h">120</div></div>
+      <div class="cert"><div class="n">Huawei Big Data Associate</div><div class="i">NTI · Huawei Egyptian Talent Academy</div><div class="d">يوليو 2026</div><div class="h"><span dir="ltr">80 · 98%</span></div></div>
+      <div class="cert"><div class="n">HCIA-Big Data V3.5</div><div class="i">Huawei ICT Academy</div><div class="d">يوليو 2026</div><div class="h">كورس + اختبار</div></div>
+      <div class="cert"><div class="n">CCNA: Introduction to Networks</div><div class="i">Cisco Networking Academy</div><div class="d">مايو 2026</div><div class="h">موثّقة</div></div>
+      <div class="cert"><div class="n">CCNA: Introduction to Networks</div><div class="i">جامعة الابتكار</div><div class="d">مايو 2026</div><div class="h">كورس</div></div>
+      <div class="cert"><div class="n">Build with AI: Masr Edition</div><div class="i">Google for Developers × ITI</div><div class="d">2026</div><div class="h">حضور</div></div>
+      <div class="cert"><div class="n">تصميم UX / UI</div><div class="i">ITI — Information Technology Institute</div><div class="d">يوليو 2025</div><div class="h">60</div></div>
+      <div class="cert"><div class="n">برنامج InnovEgypt لريادة الأعمال</div><div class="i">ITIDA · TIEC · InnovEgypt</div><div class="d">2025</div><div class="h">45 + مشروع</div></div>
+      <div class="cert"><div class="n">تطوير تطبيقات الموبايل</div><div class="i">جامعة الابتكار</div><div class="d">أكتوبر 2025 – يناير 2026</div><div class="h">30</div></div>
+      <div class="cert"><div class="n">Linux Fundamentals (RH104)</div><div class="i">Red Hat Training</div><div class="d">أبريل 2026</div><div class="h">16</div></div>
+      <div class="cert"><div class="n">Intermediate SQL</div><div class="i">DataCamp</div><div class="d">أبريل 2026</div><div class="h">4</div></div>
+      <div class="cert"><div class="n">Introduction to SQL</div><div class="i">DataCamp</div><div class="d">فبراير 2026</div><div class="h">2</div></div>
+      <div class="cert"><div class="n">مقدمة في الذكاء الاصطناعي</div><div class="i">Simplilearn SkillUP</div><div class="d">أكتوبر 2026</div><div class="h">أونلاين</div></div>
+      <div class="cert"><div class="n">Getting Started with Cisco Packet Tracer</div><div class="i">Cisco Networking Academy</div><div class="d">مارس 2026</div><div class="h">كورس</div></div>
+      <div class="cert"><div class="n">دورات Youth Empowered</div><div class="i">Coca-Cola HBC Egypt</div><div class="d">—</div><div class="h">برنامج</div></div>
+      <div class="cert"><div class="n">أساسيات قواعد البيانات</div><div class="i">Oracle</div><div class="d">2026</div><div class="h">كورس</div></div>
+    </div>
+
+    <div class="recog">
+      <div>
+        <h3>التكريمات</h3>
+        <ul>
+          <li>فرع طلاب IEEE، جامعة الابتكار — شهادة تقدير</li>
+          <li>إدارة التطوّع بالجامعة — شهادة شكر وتقدير</li>
+          <li>جامعة الابتكار — شهادة ودرع تكريم كقائدة مشاركة في GDG on Campus</li>
+          <li>نادي مايكروسوفت الطلابي — شهادة تقدير من الموارد البشرية</li>
+          <li>شهادتا تنظيم فعاليات (×2)</li>
+          <li>شهادات مشاريع: Roots &amp; Routes، Proofit، Smart Memory City، Smart Attendance System، معالجة الصور بـ MATLAB، 8-bit ALU، تطوير تطبيقات الموبايل</li>
+        </ul>
+      </div>
+      <div>
+        <h3>الجوائز</h3>
+        <ul>
+          <li>المركز الأول — مسابقة تصميم البوستر</li>
+          <li>المركز الأول — مسابقة التصميم الفني واللوحات</li>
+          <li>جوائز أفضل مشروع في عدة مشاريع، 2025 – 2026</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 SKILLS ===================== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num"><b>06</b> — المهارات</div>
+      <div>
+        <h2>المهارات</h2>
+        <p class="sec-sub">الأدوات والمجالات التي أعمل بها، تقنية وغير تقنية.</p>
+      </div>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <h4>البرمجة</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">MATLAB</span></div>
+      </div>
+      <div class="skill">
+        <h4>الذكاء الاصطناعي والبيانات</h4>
+        <div class="chips"><span class="chip">Artificial Intelligence</span><span class="chip">Machine Learning</span><span class="chip">Model evaluation</span><span class="chip">Data analysis</span><span class="chip">AI system design</span><span class="chip">Big Data</span><span class="chip">LLMs</span><span class="chip">Generative AI</span></div>
+      </div>
+      <div class="skill">
+        <h4>الشبكات</h4>
+        <div class="chips"><span class="chip">Cisco IOS</span><span class="chip">Packet Tracer</span><span class="chip">CCNA</span><span class="chip">VLANs</span><span class="chip">OSPF</span><span class="chip">HSRP</span><span class="chip">NAT/PAT</span><span class="chip">IPSec VPN</span><span class="chip">QoS</span><span class="chip">VoIP</span></div>
+      </div>
+      <div class="skill">
+        <h4>قواعد البيانات</h4>
+        <div class="chips"><span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">Schema design</span><span class="chip">Stored procedures</span><span class="chip">Triggers</span><span class="chip">Indexes</span></div>
+      </div>
+      <div class="skill">
+        <h4>التطوير والأدوات</h4>
+        <div class="chips"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">Git</span><span class="chip">Linux CLI</span><span class="chip">OpenGL</span><span class="chip">Android Studio</span><span class="chip">Panda3D</span></div>
+      </div>
+      <div class="skill">
+        <h4>التصميم</h4>
+        <div class="chips"><span class="chip">تصميم UI/UX</span><span class="chip">التصميم الجرافيكي</span><span class="chip">Figma</span><span class="chip">تصميم تطبيقات الموبايل</span><span class="chip">النماذج الأولية</span></div>
+      </div>
+      <div class="skill">
+        <h4>أساليب العمل</h4>
+        <div class="chips"><span class="chip">قيادة الفرق</span><span class="chip">العمل مع فرق متعددة التخصصات</span><span class="chip">دعم التوظيف</span><span class="chip">تنسيق الفعاليات</span><span class="chip">إدارة الوقت</span><span class="chip">التواصل</span></div>
+      </div>
+      <div class="skill">
+        <h4>اللغات</h4>
+        <div class="chips"><span class="chip">العربية — اللغة الأم</span><span class="chip">الإنجليزية — جيد جدًا</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 CONTACT ===================== -->
+<section id="contact" style="border-bottom:0">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <div class="sec-num" style="margin-bottom:14px"><b>07</b> — التواصل</div>
+        <h2>لنبنِ شيئًا مفيدًا</h2>
+        <p>متاحة لفرص التدريب والبرامج التدريبية والعمل على مشاريع في الذكاء الاصطناعي وتطوير البرمجيات وتصميم المنتجات.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:rewan.hani25@gmail.com">راسليني على الإيميل</a>
+          <a class="btn" href="cv.pdf" download>تحميل الـ CV</a>
+        </div>
+      </div>
+      <ul class="links">
+        <li><span class="k">الإيميل</span><a href="mailto:rewan.hani25@gmail.com">rewan.hani25@gmail.com</a></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/rewan-hany-b4407b338" target="_blank" rel="noopener">in/rewan-hany</a></li>
+        <li><span class="k">GitHub</span><a href="https://github.com/Rewan-Hany" target="_blank" rel="noopener">github.com/Rewan-Hany</a></li>
+        <li><span class="k">الهاتف</span><a href="tel:+201553648830" dir="ltr">+20 155 364 8830</a></li>
+        <li><span class="k">الموقع</span><a href="https://maps.google.com/?q=Zagazig,Egypt" target="_blank" rel="noopener">الزقازيق، مصر</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 روان هاني</span>
+  <span>الذكاء الاصطناعي والروبوتات · البرمجيات · UI/UX</span>
+</footer>
+
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(!btn)return;
+  function label(t){
+    var d=t==='dark';
+    btn.setAttribute('aria-pressed',d?'true':'false');
+    btn.setAttribute('aria-label',d?'الوضع النهاري':'الوضع الليلي');
+    btn.title=d?'الوضع النهاري':'الوضع الليلي';
+    if(meta)meta.setAttribute('content',d?'#0e1116':'#ffffff');
+  }
+  function apply(t){
+    root.setAttribute('data-theme',t==='dark'?'dark':'light');
+    label(t);
+  }
+  apply(root.getAttribute('data-theme')==='dark'?'dark':'light');
+  btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    apply(next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
